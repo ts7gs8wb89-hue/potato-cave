@@ -1,0 +1,16 @@
+{
+  "name": "Potato Cave — Бульба",
+  "short_name": "Бульба",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9e5d8",
+  "theme_color": "#263329",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

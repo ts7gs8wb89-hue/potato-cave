@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263329">
+  <meta name="description" content="Potato Cave — уютный домик Бульбы, твоего виртуального питомца.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>Potato Cave — Бульба</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div><p class="eyebrow">POTATO CAVE · ДОМ № 001</p><h1>Пещера Бульбы</h1></div>
+      <div class="day" id="day">День 1</div>
+    </header>
+
+    <section class="scene" aria-label="Уютная пещера Бульбы">
+      <div class="glow"></div><div class="stalactite s1"></div><div class="stalactite s2"></div>
+      <div class="mushroom m1">🍄</div><div class="mushroom m2">🌿</div>
+      <div class="crystal c1">💎</div><div class="crystal c2">✨</div>
+      <div class="speech" id="speech" aria-live="polite">Привет! Я Бульба. Добро пожаловать домой!</div>
+      <div class="bulba-wrap" id="bulba" role="img" aria-label="Бульба, маленький картофельный питомец">
+        <div class="sprout">🌱</div>
+        <div class="potato">
+          <span class="eye eye-left"></span><span class="eye eye-right"></span>
+          <span class="blush blush-left"></span><span class="blush blush-right"></span>
+          <span class="mouth"></span>
+        </div>
+        <div class="foot foot-left"></div><div class="foot foot-right"></div>
+      </div>
+      <div class="ground"></div>
+      <div id="objects" class="objects"></div>
+      <div class="scene-caption" id="scene-caption">В пещере тихо и уютно</div>
+    </section>
+
+    <section class="stats" aria-label="Состояние Бульбы">
+      <div class="stat"><div class="stat-head"><span>🍎 Сытость</span><b id="hunger-val">82%</b></div><div class="bar"><i id="hunger-bar"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>💚 Настроение</span><b id="mood-val">86%</b></div><div class="bar"><i id="mood-bar"></i></div></div>
+      <div class="stat"><div class="stat-head"><span>🔎 Любопытство</span><b id="curiosity-val">58%</b></div><div class="bar"><i id="curiosity-bar"></i></div></div>
+    </section>
+
+    <section class="actions">
+      <button id="pet-btn">🤍 Погладить</button>
+      <button id="explore-btn">🧭 Исследовать</button>
+      <button id="food-btn">🍓 Покормить</button>
+    </section>
+
+    <section class="bottom">
+      <div class="journal-head"><h2>Дневник Бульбы</h2><span>его маленькая жизнь</span></div>
+      <p id="journal">Сегодня Бульба обустроился в своей пещере и познакомился с тобой.</p>
+      <div class="footer"><span id="last-seen">Бульба рядом 🥔</span><button id="reset-btn" class="text-btn">Начать заново</button></div>
+    </section>
+    <p class="install-hint" id="install-hint">Чтобы поселить Бульбу на главном экране: в Safari нажми «Поделиться» → «На экран Домой».</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
