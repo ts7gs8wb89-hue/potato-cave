@@ -10,6 +10,8 @@ The repository now contains the first native SwiftUI app and WidgetKit extension
 - Shared App Group storage used by the app and widget.
 - Offline-time simulation: needs gradually change while the app is closed.
 - Small and medium home-screen widget layouts.
+- Shared native vector artwork for Bulba in the app and widget.
+- A shared Xcode scheme and macOS GitHub Actions build workflow for compile verification.
 - Widget timeline refresh request after care actions.
 
 ## Create the Xcode targets
