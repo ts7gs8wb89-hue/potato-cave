@@ -1,0 +1,8 @@
+# Xcode user-specific and generated files
+**/xcuserdata/
+**/*.xcuserstate
+**/DerivedData/
+build/
+*.ipa
+*.dSYM
+*.dSYM.zip
