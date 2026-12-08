@@ -8,5 +8,12 @@
   "background_color": "#0d100e",
   "theme_color": "#101311",
   "description": "Персональный 12-недельный тренировочный дневник N1 Push/Pull",
-  "icons": []
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
