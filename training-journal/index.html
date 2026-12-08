@@ -63,7 +63,7 @@ const workouts=[
 ];
 const phase=w=>w<=2?'Адаптация · RIR около 3':w<=4?'Прогрессия · RIR около 2':w<=6?'Интенсивность · RIR 1–2':w===7?'Разгрузка · 4–5 RIR':w<=9?'Возврат к объёму и прогрессии':w<=11?'Интенсивность · RIR 1–2':'Оценка восстановления';
 const targetRir=w=>w<=2?3:w<=4?2:w<=6?1.5:w===7?4.5:w<=9?2:w<=11?1.5:2;
-const workingSets=(base,w)=>w===7?Math.max(1,Math.ceil(base*.55)):base;
+const workingSets=(base,w)=>w===7?Math.max(1,Math.max(1,Math.round(base*.6))):base;
 const key=(w,id)=>w+'_'+id;
 let db=JSON.parse(localStorage.getItem('n1journal_v1')||'{"logs":{},"body":[]}');
 const save=()=>localStorage.setItem('n1journal_v1',JSON.stringify(db));
