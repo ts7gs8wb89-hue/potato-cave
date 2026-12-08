@@ -43,6 +43,18 @@ select,input,textarea{background:#101511;border:1px solid var(--line);color:var(
 </section>
 <section id="settings" class="view hidden">
 <div class="eyebrow">ДАННЫЕ И НАСТРОЙКИ</div><h1 class="title">Настройки</h1><p class="sub">Твои записи хранятся в этом браузере на устройстве.</p>
+<div class="card" style="margin-top:18px">
+<h3 style="margin-top:0">☁️ Облачная синхронизация</h3>
+<p class="muted small">Войди или создай аккаунт, чтобы хранить дневник в облаке и открывать его на других устройствах. Локальная копия на этом устройстве останется.</p>
+<div id="cloudStatus" class="notice">Проверяем подключение…</div>
+<div id="cloudAuthFields" class="stack">
+<label class="field">Электронная почта<input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+<label class="field">Пароль<input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Минимум 6 символов"></label>
+<div class="row"><button class="btn" id="cloudLogin" type="button">Войти</button><button class="btn secondary" id="cloudSignup" type="button">Создать аккаунт</button></div>
+</div>
+<div id="cloudSignedIn" class="hidden stack"><div class="small" id="cloudEmailLabel"></div><button class="btn secondary" id="cloudSyncNow" type="button">Синхронизировать сейчас</button><button class="btn ghost" id="cloudLogout" type="button">Выйти из аккаунта</button></div>
+<p class="small muted">Синхронизация включается после входа. Для защиты данных используется авторизация и изоляция записей каждого аккаунта.</p>
+</div>
 <div class="card" style="margin-top:18px"><h3 style="margin-top:0">Резервная копия</h3><p class="muted small">Экспортируй данные, чтобы перенести их на другое устройство или сохранить копию.</p><div class="stack"><button class="btn" id="exportData">Экспортировать данные</button><label class="btn secondary" style="text-align:center">Импортировать копию<input type="file" id="importData" accept="application/json" hidden></label><button class="btn ghost" id="clearData">Сбросить все записи</button></div></div>
 <div class="section-title">Методика программы</div>
 <div class="card"><h3 style="margin-top:0">12-недельная периодизация</h3>
@@ -64,7 +76,11 @@ select,input,textarea{background:#101511;border:1px solid var(--line);color:var(
 <nav class="nav"><div class="navin">
 <button class="active" data-view="dashboard"><b>⌂</b>Главная</button><button data-view="training"><b>＋</b>Тренировка</button><button data-view="stats"><b>⌁</b>Прогресс</button><button data-view="body"><b>◉</b>Тело</button><button data-view="settings"><b>⚙</b>Ещё</button>
 </div></nav><div class="toast" id="toast">Сохранено</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL="https://yzkwhhzbtbkmataqlxsv.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_UZfdAqV7gxzNmXpOpCUn5Q_a6BKmkml";
+let cloudClient=null,cloudUser=null,cloudTimer=null,cloudBusy=false;
 const workouts=[
 {id:'pushA',name:'PUSH A',day:'ПОНЕДЕЛЬНИК',focus:'Верх груди',items:[
 ['Жим в Смите на наклонной скамье',3,'6–10',2,'2–3 мин'],['Жим в тренажёре на грудь',2,'8–12',2,'2–3 мин'],['Жим ногами',3,'8–12',2,'2–3 мин'],['Сведение рук в кроссовере',2,'12–15',1,'60–90 сек'],['Махи в стороны на блоке',3,'12–20','1–2','60–90 сек'],['Разгибание рук из-за головы на блоке',3,'10–15','1–2','60–90 сек']]},
@@ -80,7 +96,7 @@ const targetRir=w=>w<=2?3:w<=4?2:w<=6?1.5:w===7?4.5:w<=9?2:w<=11?1.5:2;
 const workingSets=(base,w)=>w===7?Math.max(1,Math.max(1,Math.round(base*.6))):base;
 const key=(w,id)=>w+'_'+id;
 let db=JSON.parse(localStorage.getItem('n1journal_v1')||'{"logs":{},"body":[]}');
-const save=()=>localStorage.setItem('n1journal_v1',JSON.stringify(db));
+const save=()=>{localStorage.setItem('n1journal_v1',JSON.stringify(db));scheduleCloudSave()};
 const $=id=>document.getElementById(id);
 const showToast=t=>{ $('toast').textContent=t||'Сохранено';$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1300)};
 function fillSelects(){['dashWeek','trainWeek'].forEach(id=>$(id).innerHTML=Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'">Неделя '+(i+1)+'</option>').join(''));$('trainDay').innerHTML=workouts.map((w,i)=>'<option value="'+w.id+'">'+w.name+' · '+w.day+'</option>').join('');$('chartExercise').innerHTML=[...new Set(workouts.flatMap(w=>w.items.map(x=>x[0])))].map(n=>'<option>'+n+'</option>').join('');$('bodyDate').value=new Date().toISOString().slice(0,10)}
@@ -99,7 +115,46 @@ function renderStats(){let name=$('chartExercise').value;let vals=[];workouts.fo
 function drawChart(vals){let c=$('strengthChart'),ctx=c.getContext('2d'),dpr=window.devicePixelRatio||1,w=c.clientWidth,h=220;c.width=w*dpr;c.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let pad=30,low=vals.length?Math.min(...vals.map(x=>x.weight)):0,high=vals.length?Math.max(...vals.map(x=>x.weight)):10;if(high===low)high+=5;ctx.strokeStyle='#344037';ctx.fillStyle='#9aa69c';ctx.font='10px sans-serif';for(let i=0;i<4;i++){let y=pad+i*(h-pad*2)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-10,y);ctx.stroke();ctx.fillText((high-(high-low)*i/3).toFixed(1),2,y-3)}if(vals.length){let pts=vals.map(v=>({x:pad+(v.w-1)*(w-pad-20)/11,y:h-pad-(v.weight-low)/(high-low)*(h-pad*2)}));ctx.strokeStyle='#b7f36b';ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();pts.forEach((p,i)=>{ctx.fillStyle='#b7f36b';ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9aa69c';ctx.fillText('Н'+vals[i].w,p.x-8,h-7)})}}
 function renderBody(){let recent=db.body.filter(x=>{let age=(Date.now()-new Date(x.date+'T12:00:00').getTime())/86400000;return age>=0&&age<7}).map(x=>Number(x.weight)).filter(Boolean);let average=recent.length?(recent.reduce((a,b)=>a+b,0)/recent.length).toFixed(2):'—';$('bodyHistory').innerHTML='<div class="listitem row"><b>Средний вес за 7 дней</b><span class="green">'+average+' кг</span></div>'+(db.body.length?db.body.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="listitem row"><div><b>'+x.weight+' кг</b><div class="small">'+x.date+'</div></div><span class="muted">'+(x.waist?x.waist+' см талия':'—')+'</span></div>').join(''):'<div class="empty">Измерений пока нет</div>')}
 function navigate(view){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==view));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));if(view==='dashboard')renderDashboard();if(view==='training')renderTraining();if(view==='stats')renderStats();if(view==='body')renderBody()}
+
+function cloudStatus(message){const el=$('cloudStatus');if(el)el.textContent=message}
+function mergeCloudData(local,remote){
+ const out={logs:{...(remote?.logs||{}),...(local?.logs||{})},body:[]};
+ const seen=new Set();[...(remote?.body||[]),...(local?.body||[])].forEach(x=>{const k=[x.date,x.weight,x.waist??''].join('|');if(!seen.has(k)){seen.add(k);out.body.push(x)}});
+ out.body.sort((a,b)=>a.date.localeCompare(b.date));return out;
+}
+async function pushCloud(){
+ if(!cloudClient||!cloudUser||cloudBusy)return;
+ cloudBusy=true;cloudStatus('Синхронизируем записи…');
+ try{const {error}=await cloudClient.from('journal_data').upsert({user_id:cloudUser.id,payload:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error)throw error;cloudStatus('☁️ Облако синхронизировано · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+ }catch(e){cloudStatus('Ошибка синхронизации: '+(e.message||'проверь настройки таблицы и RLS'))}
+ finally{cloudBusy=false}
+}
+function scheduleCloudSave(){if(!cloudUser)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(pushCloud,1200)}
+async function loadCloud(){
+ cloudStatus('Загружаем данные из облака…');
+ try{
+  const {data,error}=await cloudClient.from('journal_data').select('payload').eq('user_id',cloudUser.id).maybeSingle();
+  if(error)throw error;
+  if(data?.payload){db=mergeCloudData(db,data.payload);localStorage.setItem('n1journal_v1',JSON.stringify(db));}
+  await pushCloud();
+  $('cloudAuthFields').classList.add('hidden');$('cloudSignedIn').classList.remove('hidden');$('cloudEmailLabel').textContent='Вошли как '+cloudUser.email;
+  renderDashboard();renderBody();if(!$('training').classList.contains('hidden'))renderTraining();if(!$('stats').classList.contains('hidden'))renderStats();
+ }catch(e){cloudStatus('Не удалось загрузить облако: '+(e.message||'ошибка'));}}
+async function initCloud(){
+ if(!window.supabase?.createClient){cloudStatus('Не удалось загрузить библиотеку облака. Проверь интернет.');return}
+ cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const {data:{session}}=await cloudClient.auth.getSession();
+ if(session?.user){cloudUser=session.user;await loadCloud()}else{cloudStatus('Не подключено. Войди или создай аккаунт — локальные записи сохранятся.')}
+ cloudClient.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{cloudUser=session?.user||null;if(cloudUser)await loadCloud();else{$('cloudAuthFields').classList.remove('hidden');$('cloudSignedIn').classList.add('hidden');cloudStatus('Вы вышли из аккаунта. Локальные данные на этом устройстве сохранены.')}},0)});
+}
+$('cloudLogin').onclick=async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||!password){cloudStatus('Введи почту и пароль.');return}cloudStatus('Входим…');const {error}=await cloudClient.auth.signInWithPassword({email,password});if(error)cloudStatus('Не удалось войти: '+error.message)};
+$('cloudSignup').onclick=async()=>{const email=$('cloudEmail').value.trim(),password=$('cloudPassword').value;if(!email||password.length<6){cloudStatus('Введи почту и пароль минимум из 6 символов.');return}cloudStatus('Создаём аккаунт…');const {data,error}=await cloudClient.auth.signUp({email,password});if(error)cloudStatus('Ошибка регистрации: '+error.message);else if(!data.session)cloudStatus('Аккаунт создан. Проверь почту и подтверди адрес, затем войди.');else cloudStatus('Аккаунт создан. Подключаем дневник…')};
+$('cloudLogout').onclick=async()=>{await cloudClient.auth.signOut()};
+$('cloudSyncNow').onclick=pushCloud;
+
 fillSelects();$('dashWeek').value=1;$('trainWeek').value=1;$('trainDay').value=workouts[0].id;renderDashboard();
+initCloud();
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
 $('dashWeek').onchange=renderDashboard;$('trainWeek').onchange=renderTraining;$('trainDay').onchange=renderTraining;$('chartExercise').onchange=renderStats;
 $('sessionNote').onchange=()=>{let l=getLog(+$('trainWeek').value,$('trainDay').value);l.note=$('sessionNote').value;setLog(+$('trainWeek').value,$('trainDay').value,l);showToast()};
