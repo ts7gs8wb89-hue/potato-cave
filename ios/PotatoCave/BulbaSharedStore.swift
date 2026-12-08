@@ -120,7 +120,7 @@ struct BulbaArtwork: View {
     var mood: Int
     var compact: Bool = false
 
-    private var size: CGFloat { compact ? 112 : 174 }
+    private var size: CGFloat { compact ? 76 : 174 }
 
     var body: some View {
         ZStack {
