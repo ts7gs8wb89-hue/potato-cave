@@ -60,17 +60,19 @@ struct BulbaSnapshot: Codable {
     }
 
     var ageInDays: Int {
-        max(1, Calendar.current.dateComponents([.day], from: bornAt, to: .now).day ?? 0 + 1)
+        max(1, (Calendar.current.dateComponents([.day], from: bornAt, to: .now).day ?? 0) + 1)
     }
 
     mutating func advance(to now: Date = .now) {
         let elapsedHours = max(0, now.timeIntervalSince(lastUpdated) / 3600)
-        guard elapsedHours > 0 else { return }
-        hunger = max(0, hunger - Int((elapsedHours * 2.2).rounded(.down)))
-        let moodLoss = elapsedHours * (hunger < 25 ? 2.0 : 1.0)
+        let wholeHours = floor(elapsedHours)
+        guard wholeHours >= 1 else { return }
+        hunger = max(0, hunger - Int((wholeHours * 2.2).rounded(.down)))
+        let moodLoss = wholeHours * (hunger < 25 ? 2.0 : 1.0)
         mood = max(0, mood - Int(moodLoss.rounded(.down)))
-        curiosity = min(100, curiosity + Int((elapsedHours * 0.7).rounded(.down)))
-        lastUpdated = now
+        curiosity = min(100, curiosity + Int((wholeHours * 0.7).rounded(.down)))
+        // Keep the unprocessed minutes so frequent widget reads don't erase decay fractions.
+        lastUpdated = lastUpdated.addingTimeInterval(wholeHours * 3600)
     }
 
     mutating func recordCare() {
