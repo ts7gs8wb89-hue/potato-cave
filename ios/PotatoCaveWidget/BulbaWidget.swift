@@ -88,3 +88,10 @@ struct BulbaWidget: Widget {
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
+
+@main
+struct PotatoCaveWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        BulbaWidget()
+    }
+}
