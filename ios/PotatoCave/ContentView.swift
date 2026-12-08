@@ -9,7 +9,7 @@ struct ContentView: View {
         NavigationStack {
             VStack(spacing: 18) {
                 Spacer(minLength: 6)
-                BulbaCharacter(mood: bulba.mood).frame(height: 165)
+                BulbaArtwork(mood: bulba.mood).frame(height: 190)
                 VStack(spacing: 5) {
                     Text("Пещера Бульбы").font(.largeTitle.bold())
                     Text("День \(bulba.ageInDays) · находок: \(bulba.discoveries)")
@@ -123,17 +123,3 @@ private struct ActionButton: View {
     }
 }
 
-private struct BulbaCharacter: View {
-    let mood: Int
-    var body: some View {
-        ZStack {
-            Circle().fill(.yellow.opacity(0.13)).frame(width: 170, height: 170)
-            Text("🌱").font(.system(size: 38)).offset(y: -58)
-            Text("🥔").font(.system(size: 112))
-                .shadow(color: .brown.opacity(0.18), radius: 8, y: 7)
-            Text(mood < 25 ? "•︵•" : "•ᴗ•")
-                .font(.system(size: 24, weight: .bold, design: .rounded)).offset(y: 13)
-        }
-        .accessibilityLabel("Бульба, картофельный питомец")
-    }
-}
