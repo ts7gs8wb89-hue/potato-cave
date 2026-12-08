@@ -53,8 +53,8 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
- A0000000000000000000000F = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000026; buildPhases = (A00000000000000000000027, A00000000000000000000020, A00000000000000000000028, A00000000000000000000010,); buildRules = (); dependencies = (A00000000000000000000029,); name = PotatoCaveWidget; productName = PotatoCaveWidget; productReference = A0000000000000000000001D; productType = "com.apple.product-type.app-extension"; };
- A0000000000000000000002A = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000002B; buildPhases = (A0000000000000000000002C, A00000000000000000000021, A0000000000000000000002D,); buildRules = (); dependencies = (); name = PotatoCave; productName = PotatoCave; productReference = A0000000000000000000001C; productType = "com.apple.product-type.application"; };
+ A0000000000000000000000F = {isa = PBXNativeTarget; buildConfigurationList = A00000000000000000000026; buildPhases = (A00000000000000000000027, A00000000000000000000020, A00000000000000000000028,); buildRules = (); dependencies = (); name = PotatoCaveWidget; productName = PotatoCaveWidget; productReference = A0000000000000000000001D; productType = "com.apple.product-type.app-extension"; };
+ A0000000000000000000002A = {isa = PBXNativeTarget; buildConfigurationList = A0000000000000000000002B; buildPhases = (A0000000000000000000002C, A00000000000000000000021, A0000000000000000000002D, A00000000000000000000010,); buildRules = (); dependencies = (A00000000000000000000029,); name = PotatoCave; productName = PotatoCave; productReference = A0000000000000000000001C; productType = "com.apple.product-type.application"; };
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
