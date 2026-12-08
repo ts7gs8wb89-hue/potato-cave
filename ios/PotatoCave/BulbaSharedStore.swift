@@ -2,22 +2,83 @@ import Foundation
 import WidgetKit
 
 struct BulbaSnapshot: Codable {
-    var hunger: Int = 82
-    var mood: Int = 86
-    var curiosity: Int = 58
-    var lastMessage: String = "Бульба рад тебя видеть!"
-    var lastUpdated: Date = .now
+    var hunger: Int
+    var mood: Int
+    var curiosity: Int
+    var lastMessage: String
+    var lastUpdated: Date
+    var lastInteraction: Date
+    var bornAt: Date
+    var discoveries: Int
+
+    init(
+        hunger: Int = 82,
+        mood: Int = 86,
+        curiosity: Int = 58,
+        lastMessage: String = "Бульба рад тебя видеть!",
+        lastUpdated: Date = .now,
+        lastInteraction: Date = .now,
+        bornAt: Date = .now,
+        discoveries: Int = 0
+    ) {
+        self.hunger = hunger
+        self.mood = mood
+        self.curiosity = curiosity
+        self.lastMessage = lastMessage
+        self.lastUpdated = lastUpdated
+        self.lastInteraction = lastInteraction
+        self.bornAt = bornAt
+        self.discoveries = discoveries
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case hunger, mood, curiosity, lastMessage, lastUpdated
+        case lastInteraction, bornAt, discoveries
+    }
+
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        hunger = try values.decodeIfPresent(Int.self, forKey: .hunger) ?? 82
+        mood = try values.decodeIfPresent(Int.self, forKey: .mood) ?? 86
+        curiosity = try values.decodeIfPresent(Int.self, forKey: .curiosity) ?? 58
+        lastMessage = try values.decodeIfPresent(String.self, forKey: .lastMessage) ?? "Бульба рад тебя видеть!"
+        lastUpdated = try values.decodeIfPresent(Date.self, forKey: .lastUpdated) ?? .now
+        lastInteraction = try values.decodeIfPresent(Date.self, forKey: .lastInteraction) ?? .now
+        bornAt = try values.decodeIfPresent(Date.self, forKey: .bornAt) ?? .now
+        discoveries = try values.decodeIfPresent(Int.self, forKey: .discoveries) ?? 0
+    }
 
     var status: String {
-        if hunger < 25 { return "Бульба проголодался 🥺" }
-        if mood < 30 { return "Бульбе немного грустно" }
+        if hunger < 20 { return "Бульба проголодался 🥺" }
+        if mood < 25 { return "Бульбе немного грустно" }
+        if Calendar.current.component(.hour, from: .now) >= 23 ||
+            Calendar.current.component(.hour, from: .now) < 7 {
+            return "Бульба сладко спит 💤"
+        }
         if hunger > 70 && mood > 70 { return "Бульба счастлив рядом с тобой 💚" }
         return "Бульба исследует пещеру"
+    }
+
+    var ageInDays: Int {
+        max(1, Calendar.current.dateComponents([.day], from: bornAt, to: .now).day ?? 0 + 1)
+    }
+
+    mutating func advance(to now: Date = .now) {
+        let elapsedHours = max(0, now.timeIntervalSince(lastUpdated) / 3600)
+        guard elapsedHours > 0 else { return }
+        hunger = max(0, hunger - Int((elapsedHours * 2.2).rounded(.down)))
+        let moodLoss = elapsedHours * (hunger < 25 ? 2.0 : 1.0)
+        mood = max(0, mood - Int(moodLoss.rounded(.down)))
+        curiosity = min(100, curiosity + Int((elapsedHours * 0.7).rounded(.down)))
+        lastUpdated = now
+    }
+
+    mutating func recordCare() {
+        lastInteraction = .now
     }
 }
 
 enum BulbaSharedStore {
-    // This identifier must be enabled for BOTH the app and widget targets in Xcode.
     static let appGroup = "group.com.potatocave.shared"
     static let storageKey = "bulba.snapshot.v1"
 
@@ -27,17 +88,25 @@ enum BulbaSharedStore {
 
     static func load() -> BulbaSnapshot {
         guard let data = defaults.data(forKey: storageKey),
-              let snapshot = try? JSONDecoder().decode(BulbaSnapshot.self, from: data) else {
+              var snapshot = try? JSONDecoder().decode(BulbaSnapshot.self, from: data) else {
             return BulbaSnapshot()
         }
+        snapshot.advance()
+        persist(snapshot, reloadWidget: false)
         return snapshot
     }
 
     static func save(_ snapshot: BulbaSnapshot) {
         var updated = snapshot
         updated.lastUpdated = .now
-        guard let data = try? JSONEncoder().encode(updated) else { return }
+        persist(updated, reloadWidget: true)
+    }
+
+    private static func persist(_ snapshot: BulbaSnapshot, reloadWidget: Bool) {
+        guard let data = try? JSONEncoder().encode(snapshot) else { return }
         defaults.set(data, forKey: storageKey)
-        WidgetCenter.shared.reloadAllTimelines()
+        if reloadWidget {
+            WidgetCenter.shared.reloadAllTimelines()
+        }
     }
 }
