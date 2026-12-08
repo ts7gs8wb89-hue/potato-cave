@@ -15,6 +15,7 @@
  A00000000000000000000007 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
  A00000000000000000000008 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F; };
  A00000000000000000000009 /* PotatoCaveWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+ A0000000000000000000000A /* WidgetKit.framework in App Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,7 +42,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
- A00000000000000000000020 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000006,); runOnlyForDeploymentPostprocessing = 0; };
+ A00000000000000000000020 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000006, A0000000000000000000000A,); runOnlyForDeploymentPostprocessing = 0; };
  A00000000000000000000021 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000007, A00000000000000000000008,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
