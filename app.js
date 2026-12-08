@@ -65,11 +65,13 @@
 
     $("journal").textContent = state.log;
 
-    $("last-seen").textContent =
-      "Привязанность: " + Math.round(state.affection) + "%";
-  }
+    const affectionElement = $("last-seen");
 
-  // Время отсутствия хозяина
+    if (affectionElement) {
+      affectionElement.textContent =
+        "Привязанность: " + Math.round(state.affection) + "%";
+    }
+  }
 
   function updateOffline() {
     const now = Date.now();
@@ -84,11 +86,8 @@
     const currentDay = Math.floor(now / 86400000);
 
     state.day += Math.max(0, currentDay - previousDay);
-
     state.last = now;
   }
-
-  // Возвращение хозяина
 
   function welcomeOwner() {
     const away = Date.now() - state.lastInteraction;
@@ -104,6 +103,7 @@
       behavior("happy");
       say("Ура! Ты снова здесь!");
     } else {
+      behavior("idle");
       say("Привет! Рад тебя видеть!");
     }
 
@@ -111,49 +111,28 @@
     save();
   }
 
-  // Личность
-
-  const personalities = [
-    "curious",
-    "lazy",
-    "cheerful",
-    "shy"
-  ];
-
-  if (!state.personality) {
-    state.personality =
-      personalities[Math.floor(Math.random() * personalities.length)];
-  }
-
   function personalityBehavior() {
-    if (state.personality === "lazy") {
-      return {
+    const personalities = {
+      curious: {
+        state: "curious",
+        text: "Бульба что-то внимательно изучает."
+      },
+      lazy: {
         state: "sleepy",
         text: "Бульба лениво потягивается..."
-      };
-    }
-
-    if (state.personality === "cheerful") {
-      return {
+      },
+      cheerful: {
         state: "happy",
         text: "Бульба сегодня особенно веселый!"
-      };
-    }
-
-    if (state.personality === "shy") {
-      return {
+      },
+      shy: {
         state: "idle",
-        text: "Бульба застенчиво выглядывает из-за камешка."
-      };
-    }
-
-    return {
-      state: "curious",
-      text: "Бульба что-то внимательно изучает."
+        text: "Бульба застенчиво выглядывает."
+      }
     };
-  }
 
-  // Самостоятельная жизнь
+    return personalities[state.personality] || personalities.curious;
+  }
 
   let actionUntil = 0;
 
@@ -192,8 +171,6 @@
     $("scene-caption").textContent = next.text;
   }
 
-  // Взаимодействия
-
   function interact() {
     state.lastInteraction = Date.now();
     state.affection = clamp(state.affection + 1);
@@ -231,8 +208,6 @@
     actionUntil = Date.now() + 8000;
     render();
   });
-
-  // Исследование
 
   const events = [
     {
@@ -313,8 +288,6 @@
 
   $("explore-btn").addEventListener("click", explore);
 
-  // Случайные реакции
-
   function blink() {
     if (state.state === "sleeping") return;
 
@@ -324,8 +297,6 @@
       $("bulba").classList.remove("blink");
     }, 180);
   }
-
-  // Сброс
 
   $("reset-btn").addEventListener("click", () => {
     if (!confirm("Начать жизнь Бульбы заново?")) return;
@@ -337,7 +308,6 @@
     };
 
     active = null;
-
     $("objects").innerHTML = "";
 
     behavior("idle");
@@ -345,8 +315,6 @@
 
     render();
   });
-
-  // Запуск
 
   updateOffline();
   welcomeOwner();
