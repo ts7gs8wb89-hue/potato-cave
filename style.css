@@ -15,3 +15,161 @@ body{margin:0;background:#e9e5d8;color:var(--ink);font-family:-apple-system,Blin
 .bottom{margin-top:17px;background:#f8f5eb;border:1px solid var(--line);border-radius:20px;padding:15px}.journal-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.journal-head h2{font-size:15px;margin:0}.journal-head span{font-size:10px;color:var(--muted)}#journal{font-size:13px;line-height:1.5;color:#586254;margin:10px 0}.footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-size:11px;color:var(--muted)}.text-btn{border:0;background:none;color:#71816b;font-size:11px;padding:6px}.install-hint{text-align:center;color:#7b8477;font-size:11px;line-height:1.45;margin:13px 10px 0}
 @keyframes bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-54%)}}@keyframes appear{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.bulba-wrap,.found{animation:none}}
+/* ===== BULBA PERSONALITY SYSTEM ===== */
+
+.bulba-wrap {
+  transition: filter .4s ease;
+}
+
+/* Обычное состояние */
+
+.bulba-wrap.idle {
+  animation: bob 3s ease-in-out infinite;
+}
+
+/* Радость */
+
+.bulba-wrap.happy {
+  animation: happyJump .65s ease-in-out infinite;
+}
+
+.bulba-wrap.happy .mouth {
+  border-bottom-width: 3px;
+  width: 18px;
+}
+
+/* Голод */
+
+.bulba-wrap.hungry {
+  animation: hungryMove 1.5s ease-in-out infinite;
+}
+
+/* Усталость */
+
+.bulba-wrap.sleepy {
+  animation: sleepyMove 3s ease-in-out infinite;
+  filter: brightness(.8);
+}
+
+/* Сон */
+
+.bulba-wrap.sleeping {
+  animation: sleepingMove 4s ease-in-out infinite;
+  filter: brightness(.65);
+}
+
+.bulba-wrap.sleeping .eye {
+  height: 2px;
+  top: 44px;
+}
+
+.bulba-wrap.sleeping .mouth {
+  width: 8px;
+  border-bottom: 0;
+  border-top: 2px solid #75432e;
+}
+
+/* Грусть */
+
+.bulba-wrap.sad {
+  animation: sadMove 3s ease-in-out infinite;
+}
+
+.bulba-wrap.sad .mouth {
+  border-bottom: 0;
+  border-top: 2px solid #75432e;
+  top: 65px;
+}
+
+/* Любопытство */
+
+.bulba-wrap.curious {
+  animation: curiousMove 1.5s ease-in-out infinite;
+}
+
+/* Еда */
+
+.bulba-wrap.eating {
+  animation: eatingMove .4s ease-in-out infinite;
+}
+
+/* Моргание */
+
+.bulba-wrap.blink .eye {
+  transform: scaleY(.1);
+}
+
+/* Анимации */
+
+@keyframes happyJump {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, -68%);
+  }
+}
+
+@keyframes hungryMove {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(-5deg);
+  }
+}
+
+@keyframes sleepyMove {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, -47%);
+  }
+}
+
+@keyframes sleepingMove {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -49%) scale(1.03);
+  }
+}
+
+@keyframes sadMove {
+  0%, 100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, -47%);
+  }
+}
+
+@keyframes curiousMove {
+  0%, 100% {
+    transform: translate(-50%, -50%) rotate(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(4deg);
+  }
+}
+
+@keyframes eatingMove {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+.eye {
+  transition: transform .12s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulba-wrap {
+    animation: none !important;
+  }
+}
