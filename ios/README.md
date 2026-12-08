@@ -49,7 +49,7 @@ The widget uses the deep link `potatocave://home`. Add a URL Type to the app tar
 
 WidgetKit is not a live, continuously animated surface. iOS controls when timeline refreshes happen and may delay them to conserve power. The app explicitly requests widget reloads after user actions; the widget also asks for a refresh about every 20 minutes, but that is not a guaranteed schedule.
 
-The Swift source and entitlements are committed, but this repository does not yet contain a generated Xcode project (`.xcodeproj`) or signing credentials. Creating targets, selecting the Apple Developer Team, building and installing the signed app still requires Xcode on macOS and the user's Apple account.
+A starter Xcode project is now included at `ios/PotatoCave.xcodeproj`, with an iOS app target and an embedded WidgetKit extension target. The project includes explicit Info.plists, the `potatocave://` URL scheme, shared App Group entitlements, and a WidgetKit extension entry point. The project has not been built with Apple's iOS SDK in this environment, so an Xcode build and signing check are still required. Selecting the Apple Developer Team, registering the App Group, building and installing the signed app requires Xcode on macOS and the user's Apple account.
 
 ## Next milestones
 
