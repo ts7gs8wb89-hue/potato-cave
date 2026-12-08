@@ -42,11 +42,8 @@ struct BulbaWidgetView: View {
             .foregroundStyle(.secondary)
 
             Spacer(minLength: 0)
-            Text("🌱").font(.system(size: family == .systemSmall ? 20 : 25))
-                .padding(.bottom, -12)
-            Text("🥔")
-                .font(.system(size: family == .systemSmall ? 62 : 76))
-                .shadow(color: .brown.opacity(0.15), radius: 5, y: 4)
+            BulbaArtwork(mood: entry.snapshot.mood, compact: family == .systemSmall)
+                .frame(height: family == .systemSmall ? 108 : 132)
             Text(entry.snapshot.status)
                 .font(.system(size: 11, weight: .semibold))
                 .multilineTextAlignment(.center)
