@@ -21,7 +21,7 @@
         <key>NSExtensionPointIdentifier</key>
         <string>com.apple.widgetkit-extension</string>
         <key>NSExtensionPrincipalClass</key>
-        <string>$(PRODUCT_MODULE_NAME).BulbaWidgetBundle</string>
+        <string>$(PRODUCT_MODULE_NAME).WidgetKitExtension</string>
     </dict>
 </dict>
 </plist>
