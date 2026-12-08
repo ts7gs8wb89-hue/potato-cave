@@ -48,7 +48,7 @@ select,input,textarea{background:#101511;border:1px solid var(--line);color:var(
 </section>
 </main>
 <nav class="nav"><div class="navin">
-<button class="active" data-view="dashboard"><b>⌂</b>Главная</button><button data-view="training"><b>＋</b>Тренировка</button><button data-view="stats"><b>⌁</b>Прогресс</button><button data-view="body"><b>◉</b>Тело</button>
+<button class="active" data-view="dashboard"><b>⌂</b>Главная</button><button data-view="training"><b>＋</b>Тренировка</button><button data-view="stats"><b>⌁</b>Прогресс</button><button data-view="body"><b>◉</b>Тело</button><button data-view="settings"><b>⚙</b>Ещё</button>
 </div></nav><div class="toast" id="toast">Сохранено</div>
 <script>
 const workouts=[
@@ -61,7 +61,9 @@ const workouts=[
 {id:'pullB',name:'PULL B',day:'ПЯТНИЦА',focus:'Толщина спины, бицепс',items:[
 ['Тяга с упором грудью',3,'6–10',2,'2–3 мин'],['Горизонтальная тяга на блоке',3,'8–12','1–2','2 мин'],['Вертикальная тяга комфортным хватом',2,'10–12','1–2','2 мин'],['Пуловер на блоке',2,'12–15',1,'60–90 сек'],['Сгибание ног сидя',3,'10–15','1–2','90–120 сек'],['Обратная бабочка',2,'12–20',1,'60–90 сек'],['Сгибание рук на скамье Скотта',3,'8–12','1–2','90 сек'],['Сгибание рук на блоке',2,'12–15',1,'60–90 сек']]}
 ];
-const phase=w=>w<=2?'Адаптация · RIR 3':w<=4?'Набор повторений · RIR 2':w<=6?'Интенсивность · RIR 1–2':w===7?'Разгрузка · 4–5 RIR':w<=9?'Возврат к прогрессии':w<=11?'Интенсивность · RIR 1–2':'Оценка и восстановление';
+const phase=w=>w<=2?'Адаптация · RIR около 3':w<=4?'Прогрессия · RIR около 2':w<=6?'Интенсивность · RIR 1–2':w===7?'Разгрузка · 4–5 RIR':w<=9?'Возврат к объёму и прогрессии':w<=11?'Интенсивность · RIR 1–2':'Оценка восстановления';
+const targetRir=w=>w<=2?3:w<=4?2:w<=6?1.5:w===7?4.5:w<=9?2:w<=11?1.5:2;
+const workingSets=(base,w)=>w===7?Math.max(1,Math.ceil(base*.55)):base;
 const key=(w,id)=>w+'_'+id;
 let db=JSON.parse(localStorage.getItem('n1journal_v1')||'{"logs":{},"body":[]}');
 const save=()=>localStorage.setItem('n1journal_v1',JSON.stringify(db));
