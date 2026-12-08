@@ -1,0 +1,12 @@
+{
+  "name": "N1 Training Journal",
+  "short_name": "N1 Journal",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d100e",
+  "theme_color": "#101311",
+  "description": "Персональный 12-недельный тренировочный дневник N1 Push/Pull",
+  "icons": []
+}
