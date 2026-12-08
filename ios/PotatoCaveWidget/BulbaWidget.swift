@@ -30,7 +30,7 @@ struct BulbaWidgetView: View {
     @Environment(\.widgetFamily) private var family
 
     var body: some View {
-        VStack(spacing: family == .systemSmall ? 3 : 7) {
+        VStack(spacing: family == .systemSmall ? 2 : 3) {
             HStack {
                 Text("POTATO CAVE")
                     .font(.system(size: 9, weight: .heavy, design: .rounded))
@@ -42,8 +42,8 @@ struct BulbaWidgetView: View {
             .foregroundStyle(.secondary)
 
             Spacer(minLength: 0)
-            BulbaArtwork(mood: entry.snapshot.mood, compact: family == .systemSmall)
-                .frame(height: family == .systemSmall ? 108 : 132)
+            BulbaArtwork(mood: entry.snapshot.mood, compact: true)
+                .frame(height: 76)
             Text(entry.snapshot.status)
                 .font(.system(size: 11, weight: .semibold))
                 .multilineTextAlignment(.center)
