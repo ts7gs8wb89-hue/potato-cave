@@ -6,19 +6,15 @@
  objects = {
 
 /* Begin PBXBuildFile section */
-  A00000000000000000000001 /* PotatoCaveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014; };
-  A00000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015; };
-  A00000000000000000000003 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };
-  A00000000000000000000004 /* BulbaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017; };
-  A00000000000000000000005 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000018; };
-  A00000000000000000000006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A00000000000000000000019; };
-  A00000000000000000000007 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001A; };
-  A00000000000000000000008 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001B; };
-  A00000000000000000000009 /* PotatoCaveWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001C; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-  A0000000000000000000000A /* Build File */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D; };
-  A0000000000000000000000B /* Build File */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
-  A0000000000000000000000C /* Build File */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F; };
-
+ A00000000000000000000001 /* PotatoCaveApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000014; };
+ A00000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015; };
+ A00000000000000000000003 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };
+ A00000000000000000000004 /* BulbaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017; };
+ A00000000000000000000005 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };
+ A00000000000000000000006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
+ A00000000000000000000007 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
+ A00000000000000000000008 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F; };
+ A00000000000000000000009 /* PotatoCaveWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001D; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,8 +41,8 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
- A00000000000000000000020 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000005,); runOnlyForDeploymentPostprocessing = 0; };
- A00000000000000000000021 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000006, A00000000000000000000007,); runOnlyForDeploymentPostprocessing = 0; };
+ A00000000000000000000020 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000006,); runOnlyForDeploymentPostprocessing = 0; };
+ A00000000000000000000021 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A00000000000000000000007, A00000000000000000000008,); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
