@@ -1,38 +1,58 @@
-# Potato Cave — iOS / WidgetKit scaffold
+# Potato Cave — native iOS implementation
 
-This folder contains the first native SwiftUI + WidgetKit implementation. The existing web/PWA version remains unchanged.
+The repository now contains the first native SwiftUI app and WidgetKit extension source. The existing web/PWA version remains available and unchanged.
 
-## Xcode target setup
+## What is implemented
 
-Create an iOS App project named **PotatoCave** (SwiftUI, Swift) and add these files to the app target:
+- SwiftUI companion app with Bulba's hunger, mood and curiosity.
+- Care actions: pet, feed and explore.
+- Discovery counter and Bulba's age in days.
+- Shared App Group storage used by the app and widget.
+- Offline-time simulation: needs gradually change while the app is closed.
+- Small and medium home-screen widget layouts.
+- Widget timeline refresh request after care actions.
 
+## Create the Xcode targets
+
+On a Mac with Xcode, create an iOS App project named **PotatoCave**, using SwiftUI and Swift. Set the deployment target to **iOS 17.0 or later**.
+
+Add these files to the app target:
 - `PotatoCave/PotatoCaveApp.swift`
 - `PotatoCave/ContentView.swift`
 - `PotatoCave/BulbaSharedStore.swift`
 
-Add a Widget Extension named **PotatoCaveWidget** (include configuration intent: No), then add:
+Set the app target's Code Signing Entitlements build setting to:
+`PotatoCave/PotatoCave.entitlements`
 
+Then add a Widget Extension named **PotatoCaveWidget** (configuration intent: No). Add:
 - `PotatoCaveWidget/BulbaWidget.swift`
 - `PotatoCave/BulbaSharedStore.swift`
 
-The shared store file must belong to BOTH targets.
+Set the widget target's Code Signing Entitlements build setting to:
+`PotatoCaveWidget/PotatoCaveWidget.entitlements`
 
-## App Group (required for live shared data)
+The shared store file must be included in BOTH targets.
 
-In Signing & Capabilities, enable **App Groups** for BOTH targets and create/select:
+## App Group and signing
+
+Both targets must use the same Apple Developer Team. In Signing & Capabilities, enable **App Groups** for BOTH targets and select/create:
 
 `group.com.potatocave.shared`
 
-This must match `BulbaSharedStore.appGroup`. Set the same Team for the app and extension.
+This identifier is already used by the source and entitlements. The App Group must also be registered for the selected App ID in the Apple Developer account; otherwise shared storage will not work on a signed device build.
 
-## Important platform note
+## URL scheme
 
-WidgetKit controls refresh timing. The widget is not a continuously animated pet and iOS may delay timeline refreshes. The app writes the latest snapshot to the shared App Group container and asks WidgetKit to reload its timeline.
+The widget uses the deep link `potatocave://home`. Add a URL Type to the app target with URL Schemes set to `potatocave` so tapping the widget opens the app.
 
-The current native scaffold is a first working slice: the app can feed/pet Bulba and the widget can display the shared state. It is not yet a signed/installable Xcode project; Apple signing and target creation still require Xcode and an Apple development team.
+## Platform limitations
 
-## Next native milestones
+WidgetKit is not a live, continuously animated surface. iOS controls when timeline refreshes happen and may delay them to conserve power. The app explicitly requests widget reloads after user actions; the widget also asks for a refresh about every 20 minutes, but that is not a guaranteed schedule.
 
-1. Add the Xcode project and shared App Group entitlements.
-2. Port the full needs decay / offline-time simulation into the shared model.
-3. Add richer widget layouts and deep links back into the app.
+The Swift source and entitlements are committed, but this repository does not yet contain a generated Xcode project (`.xcodeproj`) or signing credentials. Creating targets, selecting the Apple Developer Team, building and installing the signed app still requires Xcode on macOS and the user's Apple account.
+
+## Next milestones
+
+1. Generate and validate the Xcode project with app + widget targets.
+2. Connect the existing PWA state to the native shared model or migrate the web UI into the companion app.
+3. Add richer character art, widget variants and care interactions.
