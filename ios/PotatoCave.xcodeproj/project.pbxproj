@@ -10,7 +10,8 @@
  A00000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000015; };
  A00000000000000000000003 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };
  A00000000000000000000004 /* BulbaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000017; };
- A00000000000000000000005 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };\n A0000000000000000000000B /* BulbaCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000037; };
+ A00000000000000000000005 /* BulbaSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000016; };
+ A0000000000000000000000B /* BulbaCloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00000000000000000000037; };
  A00000000000000000000006 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
  A00000000000000000000007 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001E; };
  A00000000000000000000008 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A0000000000000000000001F; };
@@ -38,7 +39,8 @@
  A0000000000000000000001C = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PotatoCave.app; sourceTree = BUILT_PRODUCTS_DIR; };
  A0000000000000000000001D = {isa = PBXFileReference; explicitFileType = wrapper.app-extension; includeInIndex = 0; path = PotatoCaveWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
  A0000000000000000000001E = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
- A00000000000000000000037 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulbaCloudSync.swift; sourceTree = "<group>"; };\n A0000000000000000000001F = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+ A00000000000000000000037 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulbaCloudSync.swift; sourceTree = "<group>"; };
+ A0000000000000000000001F = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
