@@ -76,7 +76,9 @@ final class BulbaCloudSync: ObservableObject {
         status = "Вход выполнен"
     }
 
-    func setStatus(_ value: String) { status = value }\n\n    func signOut() {
+    func setStatus(_ value: String) { status = value }
+
+    func signOut() {
         session = nil
         signedIn = false
         email = ""
