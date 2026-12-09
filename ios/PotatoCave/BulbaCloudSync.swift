@@ -129,7 +129,7 @@ final class BulbaCloudSync: ObservableObject {
     }
 
     private func authRequest(path: String, body: [String: String]) async throws -> AuthResponse {
-        var request = URLRequest(url: baseURL.appending(path: path))
+        var request = URLRequest(url: URL(string: baseURL.absoluteString + path)!)
         request.httpMethod = "POST"
         request.setValue(publishableKey, forHTTPHeaderField: "apikey")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -140,7 +140,7 @@ final class BulbaCloudSync: ObservableObject {
     }
 
     private func refresh(_ old: AuthSession) async throws -> AuthSession {
-        var request = URLRequest(url: baseURL.appending(path: "/auth/v1/token?grant_type=refresh_token"))
+        var request = URLRequest(url: URL(string: baseURL.absoluteString + "/auth/v1/token?grant_type=refresh_token")!)
         request.httpMethod = "POST"
         request.setValue(publishableKey, forHTTPHeaderField: "apikey")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
