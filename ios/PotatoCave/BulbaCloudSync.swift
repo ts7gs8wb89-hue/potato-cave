@@ -177,12 +177,13 @@ final class BulbaCloudSync: ObservableObject {
 
     private func storeSession(_ value: AuthSession) throws {
         let data = try JSONEncoder().encode(value)
-        let query: [String: Any] = [
+        let identity: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: keychainService,
-            kSecValueData as String: data
+            kSecAttrService as String: keychainService
         ]
-        SecItemDelete(query as CFDictionary)
+        SecItemDelete(identity as CFDictionary)
+        var query = identity
+        query[kSecValueData as String] = data
         let result = SecItemAdd(query as CFDictionary, nil)
         guard result == errSecSuccess else { throw BulbaCloudError.keychain(result) }
     }
