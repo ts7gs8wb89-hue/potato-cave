@@ -7,36 +7,23 @@
   const OLD_SAVE_KEY = "bulba-save";
 
   const defaults = {
-    hunger: 82,
-    mood: 86,
-    curiosity: 58,
-    day: 1,
-    log: "Бульба рад тебя видеть!",
-    last: Date.now(),
-    lastInteraction: Date.now(),
-    affection: 10,
-    events: 0,
-    personality: "curious",
-    state: "idle",
-    totalVisits: 1,
-    bornAt: Date.now(),
-    lastDailyDay: new Date().toDateString()
+    hunger: 82, mood: 86, curiosity: 58, day: 1,
+    log: "Бульба рад тебя видеть!", last: Date.now(),
+    lastInteraction: Date.now(), affection: 10, events: 0,
+    personality: "curious", state: "idle", totalVisits: 1,
+    bornAt: Date.now(), lastDailyDay: new Date().toDateString()
   };
 
   function loadState() {
     try {
-      const saved = localStorage.getItem(SAVE_KEY) ||
-        localStorage.getItem(OLD_SAVE_KEY);
+      const saved = localStorage.getItem(SAVE_KEY) || localStorage.getItem(OLD_SAVE_KEY);
       return { ...defaults, ...(saved ? JSON.parse(saved) : {}) };
-    } catch {
-      return { ...defaults };
-    }
+    } catch { return { ...defaults }; }
   }
 
   let state = loadState();
   let actionUntil = 0;
   let activeFind = null;
-  let lastAmbientAction = 0;
 
   const save = () => {
     state.last = Date.now();
@@ -54,46 +41,34 @@
 
   function setBehavior(name) {
     const pet = $("bulba");
-    pet.classList.remove(
-      "idle", "happy", "hungry", "sleepy",
-      "sleeping", "sad", "curious", "eating"
-    );
+    pet.classList.remove("idle","happy","hungry","sleepy","sleeping","sad","curious","eating");
     pet.classList.add(name);
     state.state = name;
   }
 
   function render() {
-    ["hunger", "mood", "curiosity"].forEach(key => {
+    ["hunger","mood","curiosity"].forEach(key => {
       const value = Math.round(state[key]);
       $(key + "-val").textContent = value + "%";
       $(key + "-bar").style.width = value + "%";
     });
-
     $("day").textContent = "День " + state.day;
     $("journal").textContent = state.log;
-
     const lastSeen = $("last-seen");
-    if (lastSeen) {
-      lastSeen.textContent =
-        "Привязанность: " + Math.round(state.affection) + "%";
-    }
+    if (lastSeen) lastSeen.textContent = "Привязанность: " + Math.round(state.affection) + "%";
   }
 
   function applyElapsedTime() {
     const now = Date.now();
     const elapsedHours = Math.max(0, now - (state.last || now)) / 3600000;
-
-    // Бульба живёт и пока приложение закрыто, но его показатели не падают мгновенно.
     state.hunger = clamp(state.hunger - elapsedHours * 2.2);
     state.mood = clamp(state.mood - elapsedHours * (state.hunger < 25 ? 2 : 1.1));
     state.curiosity = clamp(state.curiosity + elapsedHours * 0.7);
-
     const today = new Date().toDateString();
     if (state.lastDailyDay !== today) {
       state.day += 1;
       state.lastDailyDay = today;
     }
-
     state.last = now;
     save();
   }
@@ -101,7 +76,6 @@
   function greet() {
     const awayHours = Math.max(0, Date.now() - state.lastInteraction) / 3600000;
     state.totalVisits = (state.totalVisits || 0) + 1;
-
     if (awayHours >= 12) {
       setBehavior("happy");
       setSpeech("Ты вернулся! Бульба очень скучал! 🥔");
@@ -113,7 +87,6 @@
       setBehavior("idle");
       setSpeech("Привет! Я Бульба. Хорошо, что ты рядом 🤍");
     }
-
     state.lastInteraction = Date.now();
     save();
   }
@@ -130,68 +103,55 @@
       setSpeech("Бульба совсем проголодался... Пожалуйста, покорми его 🥺");
       return true;
     }
-
     if (state.mood <= 18) {
       setBehavior("sad");
       setSpeech("Бульба загрустил. Ему очень не хватает твоего внимания.");
       return true;
     }
-
     if (state.hunger <= 28) {
       setBehavior("hungry");
       $("scene-caption").textContent = "У Бульбы урчит животик...";
       return true;
     }
-
     if (state.mood <= 35) {
       setBehavior("sad");
       $("scene-caption").textContent = "Бульбе немного одиноко.";
       return true;
     }
-
     return false;
   }
 
   const ambientActions = [
-    { state: "curious", text: "Бульба разглядывает мерцающий кристалл ✨", caption: "Что там блестит?" },
-    { state: "happy", text: "Бульба тихонько подпрыгивает от радости!", caption: "У Бульбы хорошее настроение" },
-    { state: "idle", text: "Бульба уютно устроился и осматривает пещеру.", caption: "В пещере спокойно и уютно" },
-    { state: "curious", text: "Бульба заметил что-то шевелящееся у стены...", caption: "Кажется, там кто-то есть" },
-    { state: "sleepy", text: "Бульба сладко зевнул и потёр глазки.", caption: "Кажется, пора отдохнуть" },
-    { state: "happy", text: "Бульба машет тебе маленькой лапкой!", caption: "Привет от Бульбы 👋" },
-    { state: "curious", text: "Бульба изучает необычный камешек.", caption: "Маленький исследователь" },
-    { state: "idle", text: "Бульба прислушивается к звукам пещеры.", caption: "Кап-кап... Где-то капает вода" }
+    {state:"curious",text:"Бульба разглядывает мерцающий кристалл ✨",caption:"Что там блестит?"},
+    {state:"happy",text:"Бульба тихонько подпрыгивает от радости!",caption:"У Бульбы хорошее настроение"},
+    {state:"idle",text:"Бульба уютно устроился и осматривает пещеру.",caption:"В пещере спокойно и уютно"},
+    {state:"curious",text:"Бульба заметил что-то шевелящееся у стены...",caption:"Кажется, там кто-то есть"},
+    {state:"sleepy",text:"Бульба сладко зевнул и потёр глазки.",caption:"Кажется, пора отдохнуть"},
+    {state:"happy",text:"Бульба машет тебе маленькой лапкой!",caption:"Привет от Бульбы 👋"},
+    {state:"curious",text:"Бульба изучает необычный камешек.",caption:"Маленький исследователь"},
+    {state:"idle",text:"Бульба прислушивается к звукам пещеры.",caption:"Кап-кап... Где-то капает вода"}
   ];
 
   function autonomousLife() {
     if (Date.now() < actionUntil) return;
-
     const hour = new Date().getHours();
-
     if (hour >= 23 || hour < 7) {
       setBehavior("sleeping");
       $("scene-caption").textContent = "Бульба сладко спит. Тс-с-с... 💤";
       return;
     }
-
     if (showNeeds()) return;
-
     const action = ambientActions[Math.floor(Math.random() * ambientActions.length)];
     setBehavior(action.state);
     $("scene-caption").textContent = action.caption;
-
-    // Иногда Бульба сам обращается к хозяину.
     if (Math.random() < 0.32) {
       $("speech").textContent = action.text;
       state.log = action.text;
     }
-
-    // Маленькие изменения настроения делают жизнь питомца менее статичной.
     if (action.state === "happy") state.mood = clamp(state.mood + 1);
     if (action.state === "curious") state.curiosity = clamp(state.curiosity + 1);
     save();
     render();
-    lastAmbientAction = Date.now();
   }
 
   $("pet-btn").addEventListener("click", () => {
@@ -199,7 +159,6 @@
     state.mood = clamp(state.mood + 10);
     state.affection = clamp(state.affection + 2);
     setBehavior("happy");
-
     const phrases = [
       "Бульба довольно жмурится. Мр-р-р!",
       "Бульба прижался к твоей руке. Ему приятно 🤍",
@@ -207,14 +166,12 @@
       "Кажется, Бульба тебя очень любит!",
       "Бульба смешно зажмурился от ласки."
     ];
-
     setSpeech(phrases[Math.floor(Math.random() * phrases.length)]);
     actionUntil = Date.now() + 10000;
   });
 
   $("food-btn").addEventListener("click", () => {
     registerInteraction();
-
     if (state.hunger >= 97) {
       setBehavior("happy");
       setSpeech("Бульба уже сыт! Но спасибо за заботу 💚");
@@ -224,55 +181,46 @@
       setBehavior("eating");
       setSpeech("Ням-ням! Бульба с удовольствием съел ягодку 🍓");
     }
-
     actionUntil = Date.now() + 9000;
     render();
     save();
   });
 
   const discoveries = [
-    { icon: "🦋", text: "Бульба познакомился с красивой бабочкой!", mood: 9, curiosity: 13 },
-    { icon: "💎", text: "Бульба нашёл сверкающий кристалл!", mood: 11, curiosity: 16 },
-    { icon: "🐌", text: "К Бульбе в гости заползла улитка!", mood: 8, curiosity: 12 },
-    { icon: "🍄", text: "Бульба обнаружил необычный светящийся гриб!", mood: 7, curiosity: 15 },
-    { icon: "🪶", text: "Бульба нашёл красивое пёрышко!", mood: 9, curiosity: 10 },
-    { icon: "✨", text: "Бульба заметил маленькую волшебную искру!", mood: 12, curiosity: 12 }
+    {icon:"🦋",text:"Бульба познакомился с красивой бабочкой!",mood:9,curiosity:13},
+    {icon:"💎",text:"Бульба нашёл сверкающий кристалл!",mood:11,curiosity:16},
+    {icon:"🐌",text:"К Бульбе в гости заползла улитка!",mood:8,curiosity:12},
+    {icon:"🍄",text:"Бульба обнаружил необычный светящийся гриб!",mood:7,curiosity:15},
+    {icon:"🪶",text:"Бульба нашёл красивое пёрышко!",mood:9,curiosity:10},
+    {icon:"✨",text:"Бульба заметил маленькую волшебную искру!",mood:12,curiosity:12}
   ];
 
   function explore() {
     if (activeFind) return;
-
     registerInteraction();
     activeFind = discoveries[Math.floor(Math.random() * discoveries.length)];
-
     const item = document.createElement("button");
     item.className = "found";
     item.type = "button";
     item.textContent = activeFind.icon;
-    item.setAttribute("aria-label", "Подобрать находку");
-
+    item.setAttribute("aria-label","Подобрать находку");
     item.style.left = (Math.random() * 62 + 18) + "%";
     item.style.top = (Math.random() * 27 + 43) + "%";
-
     item.addEventListener("click", () => {
       if (!activeFind) return;
-
       state.mood = clamp(state.mood + activeFind.mood);
       state.curiosity = clamp(state.curiosity + activeFind.curiosity);
       state.events += 1;
       state.affection = clamp(state.affection + 1);
-
       const message = activeFind.text;
       activeFind = null;
       $("objects").replaceChildren();
-
       setBehavior("happy");
       setSpeech(message);
       actionUntil = Date.now() + 9000;
       save();
       render();
     });
-
     $("objects").replaceChildren(item);
     setBehavior("curious");
     setSpeech("Бульба что-то нашёл! Нажми на находку, чтобы посмотреть.");
@@ -288,8 +236,7 @@
 
   $("reset-btn").addEventListener("click", () => {
     if (!confirm("Начать жизнь Бульбы заново? Это удалит его текущий прогресс.")) return;
-
-    state = { ...defaults, last: Date.now(), lastInteraction: Date.now(), bornAt: Date.now() };
+    state = {...defaults,last:Date.now(),lastInteraction:Date.now(),bornAt:Date.now()};
     activeFind = null;
     actionUntil = 0;
     $("objects").replaceChildren();
@@ -299,49 +246,50 @@
     render();
   });
 
-  // При возвращении в приложение учитываем время, пока Бульба был один.
-  applyElapsedTime();
-  greet();
+  // Не трогаем локальное сохранение до ответа облака: иначе свежая метка
+  // времени маскирует более новую облачную копию после перезагрузки.
   render();
+  const boot = window.BulbaCloud
+    ? window.BulbaCloud.init(state)
+    : Promise.resolve({state:null});
 
-  // Сначала проверяем облачную копию, затем продолжаем синхронизацию.
-  if (window.BulbaCloud) {
-    window.BulbaCloud.init(state).then(result => {
-      if (result && result.state) {
-        state = { ...defaults, ...result.state };
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-        setBehavior(state.state || "idle");
-        $("speech").textContent = state.log || "Бульба вернулся из облака 🤍";
-        render();
-      }
-    });
-  }
+  boot.then(result => {
+    if (result && result.state) {
+      state = {...defaults,...result.state};
+      localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+      setBehavior(state.state || "idle");
+      $("speech").textContent = state.log || "Бульба вернулся из облака 🤍";
+    }
+    applyElapsedTime();
+    greet();
+    render();
+  }).catch(error => {
+    console.error("Bulba startup:",error);
+    applyElapsedTime();
+    greet();
+    render();
+  });
 
-  // Показатели меняются постепенно, а не только после нажатия кнопок.
   setInterval(() => {
     state.hunger = clamp(state.hunger - 0.12);
     state.curiosity = clamp(state.curiosity + 0.08);
-
     if (state.hunger < 30) state.mood = clamp(state.mood - 0.08);
     if (state.hunger > 70 && state.mood < 90) state.mood = clamp(state.mood + 0.025);
-
     save();
     render();
-  }, 60000);
+  },60000);
 
-  // Каждые 12 секунд Бульба выбирает новое самостоятельное занятие.
-  setInterval(autonomousLife, 12000);
-  setInterval(blink, 3500);
+  setInterval(autonomousLife,12000);
+  setInterval(blink,3500);
 
-  document.addEventListener("visibilitychange", () => {
+  document.addEventListener("visibilitychange",() => {
     if (!document.hidden) {
       applyElapsedTime();
       autonomousLife();
       render();
     }
   });
-
-  window.addEventListener("pagehide", save);
+  window.addEventListener("pagehide",save);
 
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
