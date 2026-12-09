@@ -193,6 +193,18 @@
     save();
   });
 
+  function addToCollection(entry) {
+    if (!Array.isArray(state.collection)) state.collection = [];
+    const exists = state.collection.some(item =>
+      item && item.name === entry.name
+    );
+    if (!exists) {
+      state.collection.push({ icon: entry.icon, name: entry.name });
+    }
+    renderCollection();
+    save();
+  }
+
   function renderCollection() {
     const container = $("collection-items");
     const count = $("collection-count");
@@ -237,10 +249,7 @@
       state.mood = clamp(state.mood + activeFind.mood);
       state.curiosity = clamp(state.curiosity + activeFind.curiosity);
       state.events += 1;
-      state.collection = Array.isArray(state.collection) ? state.collection : [];
-      if (!state.collection.some(entry => entry.name === activeFind.name)) {
-        state.collection.push({icon:activeFind.icon,name:activeFind.name});
-      }
+      addToCollection(activeFind);
       state.affection = clamp(state.affection + 1);
       const message = activeFind.text;
       activeFind = null;
@@ -275,6 +284,10 @@
     state.curiosity = clamp(state.curiosity + gift.curiosity);
     state.affection = clamp(state.affection + 2);
     state.giftClaimedOn = today;
+    addToCollection({
+      icon: gift.icon,
+      name: gift.name.charAt(0).toUpperCase() + gift.name.slice(1)
+    });
     setBehavior("happy");
     setSpeech("Сегодня Бульбе достался подарок: " + gift.name + " " + gift.icon + " Спасибо за сюрприз!");
     actionUntil = Date.now() + 10000;
