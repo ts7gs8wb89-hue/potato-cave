@@ -87,7 +87,14 @@ struct ContentView: View {
                 Text("Текущие показатели и находки будут сброшены.")
             }
         }
-        .onAppear { refresh() }
+        .onAppear {
+            refresh()
+            // Restore the cloud copy on launch so a reinstall/new device recovers Bulba
+            // even when the Keychain session survived but the App Group store did not.
+            if cloud.signedIn {
+                Task { await restoreFromCloud() }
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { refresh() }
         }
