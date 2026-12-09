@@ -11,7 +11,7 @@
     log: "Бульба рад тебя видеть!", last: Date.now(),
     lastInteraction: Date.now(), affection: 10, events: 0,
     personality: "curious", state: "idle", totalVisits: 1,
-    bornAt: Date.now(), lastDailyDay: new Date().toDateString()
+    bornAt: Date.now(), lastDailyDay: new Date().toDateString(), giftClaimedOn: null
   };
 
   function loadState() {
@@ -56,6 +56,12 @@
     $("journal").textContent = state.log;
     const lastSeen = $("last-seen");
     if (lastSeen) lastSeen.textContent = "Привязанность: " + Math.round(state.affection) + "%";
+    const giftButton = $("gift-btn");
+    if (giftButton) {
+      const claimed = state.giftClaimedOn === new Date().toDateString();
+      giftButton.disabled = claimed;
+      giftButton.textContent = claimed ? "✓ Подарок получен" : "🎁 Подарок дня";
+    }
   }
 
   function applyElapsedTime() {
@@ -227,6 +233,30 @@
   }
 
   $("explore-btn").addEventListener("click", explore);
+
+  $("gift-btn").addEventListener("click", () => {
+    const today = new Date().toDateString();
+    if (state.giftClaimedOn === today) return;
+    registerInteraction();
+    const gifts = [
+      {icon:"🍓",name:"корзинку сладких ягод",hunger:24,mood:5,curiosity:0},
+      {icon:"💎",name:"маленький сияющий кристалл",hunger:0,mood:14,curiosity:20},
+      {icon:"🍯",name:"баночку лесного мёда",hunger:18,mood:12,curiosity:0},
+      {icon:"🌸",name:"душистый цветок",hunger:0,mood:20,curiosity:10},
+      {icon:"⭐",name:"волшебную звёздочку",hunger:5,mood:16,curiosity:16}
+    ];
+    const gift = gifts[Math.floor(Math.random() * gifts.length)];
+    state.hunger = clamp(state.hunger + gift.hunger);
+    state.mood = clamp(state.mood + gift.mood);
+    state.curiosity = clamp(state.curiosity + gift.curiosity);
+    state.affection = clamp(state.affection + 2);
+    state.giftClaimedOn = today;
+    setBehavior("happy");
+    setSpeech("Сегодня Бульбе достался подарок: " + gift.name + " " + gift.icon + " Спасибо за сюрприз!");
+    actionUntil = Date.now() + 10000;
+    save();
+    render();
+  });
 
   function blink() {
     if (state.state === "sleeping") return;
