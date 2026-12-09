@@ -57,12 +57,44 @@
     const lastSeen = $("last-seen");
     if (lastSeen) lastSeen.textContent = "Привязанность: " + Math.round(state.affection) + "%";
     renderCollection();
+    renderAchievements();
     const giftButton = $("gift-btn");
     if (giftButton) {
       const claimed = state.giftClaimedOn === new Date().toDateString();
       giftButton.disabled = claimed;
       giftButton.textContent = claimed ? "✓ Подарок получен" : "🎁 Подарок дня";
     }
+  }
+
+  function renderAchievements() {
+    const box = $("achievement-list");
+    const count = $("achievement-count");
+    if (!box || !count) return;
+    const unique = Array.isArray(state.collection) ? state.collection.length : 0;
+    const achievements = [
+      {icon:"🔍",name:"Первое открытие",desc:"Найти первый предмет",done:state.events >= 1},
+      {icon:"🧭",name:"Любопытный нос",desc:"Исследовать пещеру 5 раз",done:state.events >= 5},
+      {icon:"🎒",name:"Собиратель",desc:"Собрать 5 разных предметов",done:unique >= 5},
+      {icon:"🤍",name:"Лучшие друзья",desc:"Достичь 50% привязанности",done:state.affection >= 50}
+    ];
+    const unlocked = achievements.filter(item => item.done).length;
+    count.textContent = unlocked + " / " + achievements.length;
+    box.replaceChildren(...achievements.map(item => {
+      const card = document.createElement("div");
+      card.className = "achievement" + (item.done ? " unlocked" : "");
+      const icon = document.createElement("span");
+      icon.className = "achievement-icon";
+      icon.textContent = item.done ? item.icon : "🔒";
+      const copy = document.createElement("span");
+      copy.className = "achievement-copy";
+      const title = document.createElement("b");
+      title.textContent = item.name;
+      const desc = document.createElement("small");
+      desc.textContent = item.desc;
+      copy.append(title,desc);
+      card.append(icon,copy);
+      return card;
+    }));
   }
 
   function applyElapsedTime() {
