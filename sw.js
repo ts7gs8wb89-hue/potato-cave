@@ -1,4 +1,4 @@
-const CACHE="potato-cave-v6";
+const CACHE="potato-cave-v7";
 const FILES=["./","./index.html","./style.css","./app.js","./cloud.js","./supabase-config.js","./manifest.json","./icon.svg"];
 
 self.addEventListener("install",event=>{
