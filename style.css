@@ -437,7 +437,7 @@ h1 {
 
 .actions {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin-top: 12px;
 }
@@ -456,6 +456,13 @@ button {
   font-size: 12px;
   font-weight: 750;
   padding: 8px 4px;
+}
+
+.actions button:disabled {
+  opacity: .58;
+  background: #e9eadf;
+  color: #788273;
+  cursor: default;
 }
 
 .actions button:active {
