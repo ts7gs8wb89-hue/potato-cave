@@ -662,3 +662,44 @@ button {
   font-size: 11px;
   line-height: 1.5;
 }
+
+
+/* ДОСТИЖЕНИЯ */
+.achievements {
+  margin-top: 13px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #f8f5eb;
+}
+.achievement-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.achievement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 8px;
+  border-radius: 13px;
+  background: #ece9df;
+  color: #8a8d80;
+  opacity: .72;
+}
+.achievement.unlocked {
+  background: #e5eddf;
+  color: #40583f;
+  opacity: 1;
+}
+.achievement-icon { font-size: 22px; }
+.achievement-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.achievement-copy b { font-size: 11px; }
+.achievement-copy small { font-size: 9px; line-height: 1.3; }
