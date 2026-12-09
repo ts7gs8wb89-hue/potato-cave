@@ -250,8 +250,9 @@
     container.replaceChildren(...items.map(entry => {
       const chip = document.createElement("span");
       chip.className = "collection-item";
-      chip.textContent = entry.icon + " " + entry.name;
-      chip.title = entry.name;
+      chip.textContent = entry.icon + " " + entry.name + (entry.rarity ? " · " + entry.rarity : "");
+      chip.title = entry.rarity ? entry.rarity + " находка" : entry.name;
+      if (entry.rarity) chip.classList.add("collection-rare");
       return chip;
     }));
   }
@@ -265,10 +266,32 @@
     {icon:"✨",name:"Волшебная искра",text:"Бульба заметил маленькую волшебную искру!",mood:12,curiosity:12}
   ];
 
+  const rareDiscoveries = [
+    {icon:"🪷",name:"Лунный цветок",rarity:"Редкая",text:"Невероятно! Бульба нашёл лунный цветок, который распускается только в темноте!",mood:22,curiosity:25},
+    {icon:"🦄",name:"Крошечный рог единорога",rarity:"Очень редкая",text:"Это настоящее чудо! Среди камней спрятался крошечный рог единорога!",mood:28,curiosity:30},
+    {icon:"👑",name:"Корона древнего короля",rarity:"Легендарная",text:"Легендарная находка! Бульба откопал корону древнего короля пещеры!",mood:35,curiosity:35}
+  ];
+
+  const caveEvents = [
+    {text:"В глубине пещеры раздался тихий звон… Может, там спрятано сокровище? 🔔",mood:4},
+    {text:"Мимо пролетела стая светлячков и осветила всю пещеру! ✨",mood:7},
+    {text:"С потолка упала капелька волшебной росы. Бульба загадал желание 💧",mood:5},
+    {text:"Из-за камня выглянул любопытный мышонок и тут же убежал! 🐭",mood:6}
+  ];
+
   function explore() {
     if (activeFind) return;
     registerInteraction();
-    activeFind = discoveries[Math.floor(Math.random() * discoveries.length)];
+    const roll = Math.random();
+    if (roll < 0.06) {
+      activeFind = rareDiscoveries[2];
+    } else if (roll < 0.18) {
+      activeFind = rareDiscoveries[1];
+    } else if (roll < 0.34) {
+      activeFind = rareDiscoveries[0];
+    } else {
+      activeFind = discoveries[Math.floor(Math.random() * discoveries.length)];
+    }
     const item = document.createElement("button");
     item.className = "found";
     item.type = "button";
@@ -294,7 +317,17 @@
     });
     $("objects").replaceChildren(item);
     setBehavior("curious");
-    setSpeech("Бульба что-то нашёл! Нажми на находку, чтобы посмотреть.");
+    const isRare = Boolean(activeFind.rarity);
+    setSpeech(isRare
+      ? "✨ " + activeFind.rarity + " находка! Нажми на неё, чтобы забрать!"
+      : "Бульба что-то нашёл! Нажми на находку, чтобы посмотреть.");
+    if (!isRare && Math.random() < 0.28) {
+      const event = caveEvents[Math.floor(Math.random() * caveEvents.length)];
+      state.mood = clamp(state.mood + event.mood);
+      $("scene-caption").textContent = event.text;
+      save();
+      render();
+    }
   }
 
   $("explore-btn").addEventListener("click", explore);
