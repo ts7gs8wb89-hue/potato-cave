@@ -18,8 +18,8 @@ enum BulbaCloudError: LocalizedError {
 }
 
 private struct AuthResponse: Decodable {
-    let access_token: String
-    let refresh_token: String
+    let access_token: String?
+    let refresh_token: String?
     let user: AuthUser
 }
 private struct AuthUser: Decodable { let id: String }
@@ -57,6 +57,9 @@ final class BulbaCloudSync: ObservableObject {
             path: "/auth/v1/signup",
             body: ["email": email, "password": password]
         )
+        guard response.access_token != nil, response.refresh_token != nil else {
+            throw BulbaCloudError.server("Аккаунт создан. Подтверди адрес электронной почты, затем войди.")
+        }
         save(response, email: email)
         status = "Аккаунт создан"
     }
@@ -66,6 +69,9 @@ final class BulbaCloudSync: ObservableObject {
             path: "/auth/v1/token?grant_type=password",
             body: ["email": email, "password": password]
         )
+        guard response.access_token != nil, response.refresh_token != nil else {
+            throw BulbaCloudError.server("Не удалось получить сессию. Проверь почту и пароль.")
+        }
         save(response, email: email)
         status = "Вход выполнен"
     }
@@ -112,7 +118,12 @@ final class BulbaCloudSync: ObservableObject {
     }
 
     func restore() async throws -> BulbaSnapshot? {
-        guard let current = session else { throw BulbaCloudError.notSignedIn }
+        guard var current = session else { throw BulbaCloudError.notSignedIn }
+        if let refreshed = try? await refresh(current) {
+            current = refreshed
+            session = refreshed
+            try storeSession(refreshed)
+        }
         var components = URLComponents(url: baseURL.appending(path: "/rest/v1/bulba_pets"), resolvingAgainstBaseURL: false)!
         components.queryItems = [
             URLQueryItem(name: "select", value: "snapshot"),
@@ -148,11 +159,15 @@ final class BulbaCloudSync: ObservableObject {
         let (data, response) = try await URLSession.shared.data(for: request)
         try validate(response, data: data)
         let auth = try JSONDecoder().decode(AuthResponse.self, from: data)
-        return AuthSession(accessToken: auth.access_token, refreshToken: auth.refresh_token, userID: auth.user.id)
+        guard let access = auth.access_token, let refresh = auth.refresh_token else {
+            throw BulbaCloudError.server("Сессия истекла. Войди в аккаунт заново.")
+        }
+        return AuthSession(accessToken: access, refreshToken: refresh, userID: auth.user.id)
     }
 
     private func save(_ response: AuthResponse, email: String) {
-        let value = AuthSession(accessToken: response.access_token, refreshToken: response.refresh_token, userID: response.user.id)
+        guard let access = response.access_token, let refresh = response.refresh_token else { return }
+        let value = AuthSession(accessToken: access, refreshToken: refresh, userID: response.user.id)
         session = value
         signedIn = true
         self.email = email
