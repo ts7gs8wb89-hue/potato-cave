@@ -3,11 +3,11 @@ import SwiftUI
 struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var bulba = BulbaSharedStore.load()
-    @State private var showResetConfirmation = false
+    @State private var showResetConfirmation = false\n    @StateObject private var cloud = BulbaCloudSync.shared\n    @State private var accountEmail = ""\n    @State private var accountPassword = ""\n    @State private var cloudBusy = false
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 18) {
+            ScrollView {\n            VStack(spacing: 18) {
                 Spacer(minLength: 6)
                 BulbaArtwork(mood: bulba.mood).frame(height: 190)
                 VStack(spacing: 5) {
@@ -84,7 +84,7 @@ struct ContentView: View {
         }
     }
 
-    private func care() {
+    private var cloudPanel: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            Label("Облачное сохранение", systemImage: "icloud.fill")\n                .font(.headline)\n            Text(cloud.status).font(.caption).foregroundStyle(.secondary)\n\n            if cloud.signedIn {\n                Text("Аккаунт: \\(cloud.email.isEmpty ? "подключён" : cloud.email)")\n                    .font(.footnote).foregroundStyle(.secondary)\n                HStack {\n                    Button { Task { await restoreFromCloud() } } label: { Label("Загрузить", systemImage: "arrow.down.cloud") }\n                    Button { Task { await syncToCloud() } } label: { Label("Сохранить", systemImage: "arrow.up.cloud") }\n                }.buttonStyle(.borderedProminent).tint(Color(red: 0.24, green: 0.39, blue: 0.28))\n                Button("Выйти из аккаунта", role: .destructive) { cloud.signOut() }\n                    .font(.footnote)\n            } else {\n                TextField("Электронная почта", text: $accountEmail)\n                    .textInputAutocapitalization(.never).keyboardType(.emailAddress).autocorrectionDisabled()\n                    .textFieldStyle(.roundedBorder)\n                SecureField("Пароль (от 6 символов)", text: $accountPassword)\n                    .textFieldStyle(.roundedBorder)\n                HStack {\n                    Button("Войти") { Task { await authenticate(create: false) } }\n                    Button("Создать аккаунт") { Task { await authenticate(create: true) } }\n                }\n                .buttonStyle(.borderedProminent).tint(Color(red: 0.24, green: 0.39, blue: 0.28))\n                .disabled(cloudBusy || accountEmail.isEmpty || accountPassword.count < 6)\n            }\n        }\n        .padding()\n        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 22))\n    }\n\n    private func authenticate(create: Bool) async {\n        cloudBusy = true\n        defer { cloudBusy = false }\n        do {\n            if create { try await cloud.signUp(email: accountEmail.trimmingCharacters(in: .whitespacesAndNewlines), password: accountPassword) }\n            else { try await cloud.signIn(email: accountEmail.trimmingCharacters(in: .whitespacesAndNewlines), password: accountPassword) }\n            if let remote = try await cloud.restore() {\n                bulba = remote\n                BulbaSharedStore.save(bulba)\n            } else {\n                try await cloud.sync(bulba)\n            }\n            accountPassword = ""\n        } catch {\n            cloud.setStatus(error.localizedDescription)\n        }\n    }\n\n    private func syncToCloud() async {\n        cloudBusy = true\n        defer { cloudBusy = false }\n        do { try await cloud.sync(bulba) }\n        catch { cloud.setStatus(error.localizedDescription) }\n    }\n\n    private func restoreFromCloud() async {\n        cloudBusy = true\n        defer { cloudBusy = false }\n        do {\n            if let remote = try await cloud.restore() {\n                bulba = remote\n                BulbaSharedStore.save(bulba)\n            }\n        } catch { cloud.setStatus(error.localizedDescription) }\n    }\n\n    private func care() {
         bulba.recordCare()
         persist()
     }
