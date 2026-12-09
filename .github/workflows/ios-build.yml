@@ -12,22 +12,49 @@ on:
       - ".github/workflows/ios-build.yml"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Show Xcode version
         run: xcodebuild -version
-      - name: Build app and WidgetKit extension
+
+      - name: Build app and WidgetKit extension for iPhone
         run: |
+          set -o pipefail
           xcodebuild \
             -project ios/PotatoCave.xcodeproj \
             -scheme PotatoCave \
-            -sdk iphonesimulator \
-            -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' \
+            -sdk iphoneos \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/PotatoCaveDerivedData" \
             CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             build
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          APP_PATH="$RUNNER_TEMP/PotatoCaveDerivedData/Build/Products/Release-iphoneos/PotatoCave.app"
+          test -d "$APP_PATH"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          ditto "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/PotatoCave.app"
+          cd "$RUNNER_TEMP/ipa"
+          zip -qry "$GITHUB_WORKSPACE/PotatoCave-unsigned.ipa" Payload
+          test -s "$GITHUB_WORKSPACE/PotatoCave-unsigned.ipa"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotatoCave-unsigned-IPA
+          path: PotatoCave-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
