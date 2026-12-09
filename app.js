@@ -41,6 +41,7 @@
   const save = () => {
     state.last = Date.now();
     localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+    if (window.BulbaCloud) window.BulbaCloud.queue(state);
   };
 
   function setSpeech(text, caption = text) {
@@ -302,6 +303,19 @@
   applyElapsedTime();
   greet();
   render();
+
+  // Сначала проверяем облачную копию, затем продолжаем синхронизацию.
+  if (window.BulbaCloud) {
+    window.BulbaCloud.init(state).then(result => {
+      if (result && result.state) {
+        state = { ...defaults, ...result.state };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+        setBehavior(state.state || "idle");
+        $("speech").textContent = state.log || "Бульба вернулся из облака 🤍";
+        render();
+      }
+    });
+  }
 
   // Показатели меняются постепенно, а не только после нажатия кнопок.
   setInterval(() => {
