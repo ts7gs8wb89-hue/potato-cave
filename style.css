@@ -614,3 +614,11 @@ button {
     animation: none !important;
   }
 }
+
+
+.cloud-status {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #788273;
+  font-size: 11px;
+}
