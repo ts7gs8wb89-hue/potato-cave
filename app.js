@@ -11,7 +11,7 @@
     log: "Бульба рад тебя видеть!", last: Date.now(),
     lastInteraction: Date.now(), affection: 10, events: 0,
     personality: "curious", state: "idle", totalVisits: 1,
-    bornAt: Date.now(), lastDailyDay: new Date().toDateString(), giftClaimedOn: null
+    bornAt: Date.now(), lastDailyDay: new Date().toDateString(), giftClaimedOn: null, collection: []
   };
 
   function loadState() {
@@ -56,6 +56,7 @@
     $("journal").textContent = state.log;
     const lastSeen = $("last-seen");
     if (lastSeen) lastSeen.textContent = "Привязанность: " + Math.round(state.affection) + "%";
+    renderCollection();
     const giftButton = $("gift-btn");
     if (giftButton) {
       const claimed = state.giftClaimedOn === new Date().toDateString();
@@ -192,13 +193,32 @@
     save();
   });
 
+  function renderCollection() {
+    const container = $("collection-items");
+    const count = $("collection-count");
+    if (!container || !count) return;
+    const items = Array.isArray(state.collection) ? state.collection : [];
+    count.textContent = items.length + (items.length === 1 ? " находка" : items.length >= 2 && items.length <= 4 ? " находки" : " находок");
+    if (!items.length) {
+      container.innerHTML = '<span class="collection-empty">Пока пусто. Отправляйтесь исследовать пещеру!</span>';
+      return;
+    }
+    container.replaceChildren(...items.map(entry => {
+      const chip = document.createElement("span");
+      chip.className = "collection-item";
+      chip.textContent = entry.icon + " " + entry.name;
+      chip.title = entry.name;
+      return chip;
+    }));
+  }
+
   const discoveries = [
-    {icon:"🦋",text:"Бульба познакомился с красивой бабочкой!",mood:9,curiosity:13},
-    {icon:"💎",text:"Бульба нашёл сверкающий кристалл!",mood:11,curiosity:16},
-    {icon:"🐌",text:"К Бульбе в гости заползла улитка!",mood:8,curiosity:12},
-    {icon:"🍄",text:"Бульба обнаружил необычный светящийся гриб!",mood:7,curiosity:15},
-    {icon:"🪶",text:"Бульба нашёл красивое пёрышко!",mood:9,curiosity:10},
-    {icon:"✨",text:"Бульба заметил маленькую волшебную искру!",mood:12,curiosity:12}
+    {icon:"🦋",name:"Бабочка",text:"Бульба познакомился с красивой бабочкой!",mood:9,curiosity:13},
+    {icon:"💎",name:"Кристалл",text:"Бульба нашёл сверкающий кристалл!",mood:11,curiosity:16},
+    {icon:"🐌",name:"Улитка",text:"К Бульбе в гости заползла улитка!",mood:8,curiosity:12},
+    {icon:"🍄",name:"Светящийся гриб",text:"Бульба обнаружил необычный светящийся гриб!",mood:7,curiosity:15},
+    {icon:"🪶",name:"Пёрышко",text:"Бульба нашёл красивое пёрышко!",mood:9,curiosity:10},
+    {icon:"✨",name:"Волшебная искра",text:"Бульба заметил маленькую волшебную искру!",mood:12,curiosity:12}
   ];
 
   function explore() {
@@ -217,6 +237,10 @@
       state.mood = clamp(state.mood + activeFind.mood);
       state.curiosity = clamp(state.curiosity + activeFind.curiosity);
       state.events += 1;
+      state.collection = Array.isArray(state.collection) ? state.collection : [];
+      if (!state.collection.some(entry => entry.name === activeFind.name)) {
+        state.collection.push({icon:activeFind.icon,name:activeFind.name});
+      }
       state.affection = clamp(state.affection + 1);
       const message = activeFind.text;
       activeFind = null;
