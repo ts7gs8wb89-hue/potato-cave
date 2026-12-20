@@ -6,89 +6,81 @@
 <title>N1 Journal — тренировочный дневник</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
 <style>
-:root{
- --bg:#090c0a;--panel:#121814;--panel2:#1a231c;--panel3:#202b22;
- --line:#29372c;--text:#f4f7f2;--muted:#91a096;--green:#c0ff72;
- --green2:#8fdb45;--red:#ff897d;--radius:22px;--shadow:0 12px 35px #0005
-}
+:root{--bg:#050709;--panel:#0d1218;--panel2:#121b22;--panel3:#17232b;--line:#202d35;--text:#f4f7f9;--muted:#87949d;--green:#23e0c0;--green2:#11bfa8;--red:#ff827c;--radius:21px;--shadow:0 16px 40px #0008}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:radial-gradient(ellipse at 85% -10%,#233322 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(ellipse at 50% -18%,#123b3b 0,transparent 42%),linear-gradient(180deg,#070b0e,#050709 70%);color:var(--text);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .app{max-width:980px;margin:auto;padding:20px 17px 34px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding:4px 1px}
-.brand{font-weight:950;letter-spacing:.12em;font-size:14px}.brand span{color:var(--green)}
-.eyebrow{font-size:10px;color:#a6b4a8;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
-.title{font-size:clamp(29px,7vw,39px);line-height:1.04;margin:9px 0 8px;font-weight:900;letter-spacing:-.055em}
-.sub{color:var(--muted);margin:0;line-height:1.5}
-.pill{border:1px solid #516346;background:#182319;border-radius:999px;padding:8px 11px;color:var(--green);font-size:10px;font-weight:850;letter-spacing:.06em;white-space:nowrap}
-.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#0d120fee;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #2a362c;display:flex;justify-content:center;padding:9px 7px calc(9px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px;padding:4px 1px}
+.brand{font-weight:950;letter-spacing:.16em;font-size:13px}.brand span{color:var(--green)}
+.eyebrow{font-size:10px;color:#8da0a8;letter-spacing:.17em;text-transform:uppercase;font-weight:850}
+.title{font-size:clamp(30px,7vw,40px);line-height:1.02;margin:9px 0 8px;font-weight:950;letter-spacing:-.06em}
+.sub{color:var(--muted);margin:0;line-height:1.55}
+.pill{border:1px solid #22534f;background:#0d2425;border-radius:999px;padding:8px 11px;color:var(--green);font-size:9px;font-weight:900;letter-spacing:.09em;white-space:nowrap}
+.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#080d11ed;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid #1c2a30;display:flex;justify-content:center;padding:9px 7px calc(9px + env(safe-area-inset-bottom))}
 .navin{width:min(980px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.nav button{background:transparent;border:0;color:#829087;padding:8px 3px 7px;border-radius:15px;font-size:10px;font-weight:700;transition:.18s}
+.nav button{background:transparent;border:0;color:#77858d;padding:8px 3px 7px;border-radius:14px;font-size:10px;font-weight:750;transition:.18s}
 .nav button b{display:block;font-size:20px;line-height:1.1;margin-bottom:4px;font-weight:500}
-.nav button.active{background:#1b281b;color:var(--green);box-shadow:inset 0 0 0 1px #344b2e}
+.nav button.active{background:#102927;color:var(--green);box-shadow:inset 0 0 0 1px #1c5751}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
-.card{background:linear-gradient(145deg,#172019,#111713 75%);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:var(--shadow)}
+.card{background:linear-gradient(145deg,#121b21,#0b1116 78%);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:var(--shadow)}
 .span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
-.stat{font-size:clamp(27px,7vw,34px);font-weight:900;letter-spacing:-.055em;margin-top:8px}
+.stat{font-size:clamp(27px,7vw,35px);font-weight:950;letter-spacing:-.06em;margin-top:8px}
 .muted{color:var(--muted)}.green{color:var(--green)}
-.section-title{font-size:18px;font-weight:850;margin:27px 0 12px;letter-spacing:-.025em}
-.progress{height:9px;background:#29342b;border-radius:20px;overflow:hidden;margin-top:14px}
-.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:20px;box-shadow:0 0 16px #baff6b55;transition:width .3s}
-.btn{border:0;border-radius:14px;background:linear-gradient(135deg,#d0ff8a,#a8eb59);color:#10170d;padding:13px 17px;font-weight:900;box-shadow:0 5px 18px #a5e95b20}
+.section-title{font-size:18px;font-weight:900;margin:27px 0 12px;letter-spacing:-.03em}
+.progress{height:8px;background:#1e2b31;border-radius:20px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#0eaa9b,var(--green));border-radius:20px;box-shadow:0 0 18px #23e0c077;transition:width .3s}
+.btn{border:0;border-radius:14px;background:linear-gradient(110deg,#26e5c4,#0db69f);color:#031311;padding:13px 17px;font-weight:950;box-shadow:0 7px 22px #13cdb522}
 .btn:active{transform:scale(.98)}
-.btn.secondary{background:#202b22;color:var(--text);border:1px solid #3a493c;box-shadow:none}
+.btn.secondary{background:#17242a;color:var(--text);border:1px solid #2b3d45;box-shadow:none}
 .btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
-.workout-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:linear-gradient(120deg,#1a251c,#121914);border:1px solid #304032;border-radius:18px;margin-bottom:10px;transition:transform .16s,border-color .16s}
-.workout-card:active{transform:scale(.99);border-color:#779e53}
-.daytag{font-size:10px;color:var(--green);font-weight:900;letter-spacing:.12em}
-.workout-card h3{margin:4px 0;font-size:16px;font-weight:850;letter-spacing:-.02em}
+.workout-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:linear-gradient(115deg,#14272b,#10191f 68%,#102d2c);border:1px solid #24413f;border-radius:18px;margin-bottom:10px;transition:transform .16s,border-color .16s}
+.workout-card:active{transform:scale(.99);border-color:#28cbb4}
+.daytag{font-size:10px;color:var(--green);font-weight:950;letter-spacing:.13em}
+.workout-card h3{margin:4px 0;font-size:16px;font-weight:900;letter-spacing:-.025em}
 .workout-card p{margin:0;color:var(--muted);font-size:12px}
-.circle{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;background:#273528;color:var(--green);font-size:17px;font-weight:900;border:1px solid #3a4b39}
-select,input,textarea{background:#0d130f;border:1px solid #344237;color:var(--text);border-radius:12px;padding:12px;width:100%;min-width:0;outline:none}
-select:focus,input:focus,textarea:focus{border-color:#91c75c;box-shadow:0 0 0 3px #a9ed5b18}
-input[type=number]{padding:10px 5px;text-align:center;font-weight:750}
+.circle{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;background:#12332f;color:var(--green);font-size:19px;font-weight:900;border:1px solid #22564f}
+select,input,textarea{background:#080e12;border:1px solid #2b3b43;color:var(--text);border-radius:12px;padding:12px;width:100%;min-width:0;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#23cdb4;box-shadow:0 0 0 3px #23e0c01a}
+input[type=number]{padding:10px 5px;text-align:center;font-weight:800}
 textarea{min-height:84px;resize:vertical}
-.field{display:grid;gap:7px;font-size:11px;color:#a9b5aa;font-weight:750;letter-spacing:.025em}
+.field{display:grid;gap:7px;font-size:11px;color:#a8b5bb;font-weight:800;letter-spacing:.025em}
 .weekbar{display:flex;gap:9px;align-items:center;margin:19px 0 16px;flex-wrap:wrap}
-.weekbar select{max-width:155px}.weekbar .small{font-weight:750}
+.weekbar select{max-width:155px}.weekbar .small{font-weight:800}
 .exercise{padding:16px;margin-bottom:12px}
-.exercise h3{font-size:16px;margin:0 0 5px;font-weight:850;letter-spacing:-.02em}
+.exercise h3{font-size:16px;margin:0 0 5px;font-weight:900;letter-spacing:-.02em}
 .exercise-meta{color:var(--muted);font-size:11px;margin-bottom:14px}
 .sethead,.setrow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 58px 32px;gap:7px;align-items:center}
-.sethead{font-size:9px;color:#91a096;text-align:center;margin-bottom:7px;font-weight:800;letter-spacing:.05em}
+.sethead{font-size:9px;color:#91a0a8;text-align:center;margin-bottom:7px;font-weight:850;letter-spacing:.06em}
 .setrow{margin-bottom:8px}
-.setnum{color:var(--muted);text-align:center;font-size:12px;font-weight:800}
-.check{width:32px;height:32px;border-radius:10px;border:1px solid #3b4a3c;background:#202b22;color:var(--green);display:grid;place-items:center;font-weight:900}
-.check.done{background:var(--green);border-color:var(--green);color:#10170d}
+.setnum{color:var(--muted);text-align:center;font-size:12px;font-weight:850}
+.check{width:32px;height:32px;border-radius:10px;border:1px solid #34454b;background:#17242a;color:var(--green);display:grid;place-items:center;font-weight:950}
+.check.done{background:var(--green);border-color:var(--green);color:#041310}
 .small{font-size:11px;color:var(--muted);line-height:1.5}
-.tag{font-size:10px;padding:6px 9px;border-radius:9px;background:#263426;color:var(--green);font-weight:850;white-space:nowrap}
-.notice{border:1px solid #3b5034;border-left:3px solid var(--green);padding:12px 14px;background:linear-gradient(110deg,#1c2a1b,#151d16);border-radius:13px;color:#dcebd4;font-size:12px;margin:12px 0}
+.tag{font-size:10px;padding:6px 9px;border-radius:9px;background:#12332f;color:var(--green);font-weight:900;white-space:nowrap}
+.notice{border:1px solid #24524d;border-left:3px solid var(--green);padding:12px 14px;background:linear-gradient(110deg,#102b29,#111a1d);border-radius:13px;color:#d9eeeb;font-size:12px;margin:12px 0}
 .chart{width:100%;height:220px;display:block}
 .listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
 .hidden{display:none!important}
-.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--green);color:#10170d;padding:11px 17px;border-radius:999px;font-weight:900;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30;box-shadow:var(--shadow)}
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--green);color:#041310;padding:11px 17px;border-radius:999px;font-weight:950;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30;box-shadow:var(--shadow)}
 .toast.show{opacity:1}.empty{text-align:center;padding:34px 12px;color:var(--muted)}
 #dashboard .card.span-6{min-height:132px}
 #dashboard .card.span-12 .row{align-items:center}
 #finishWorkout{min-width:150px}
-@media(min-width:700px){.app{padding-top:28px}.grid{gap:15px}.card{padding:20px}.workout-card{padding:18px}}
-@media(max-width:620px){
- .span-8,.span-6,.span-4{grid-column:span 12}
- .title{font-size:31px}.app{padding:16px 13px 28px}.card{padding:15px}
- .sethead,.setrow{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 52px 30px;gap:5px}
- .setrow input{font-size:13px;padding:9px 3px}.stat{font-size:27px}
- .pill{font-size:9px;padding:7px 9px}
- .weekbar select{max-width:none;flex:1}
- #finishWorkout{min-width:0;padding:12px 13px}
-}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:1px solid #23504d;border-radius:25px;padding:21px 19px;margin:20px 0 17px;min-height:190px;background:radial-gradient(ellipse at 88% 24%,#1d827a88 0,transparent 36%),linear-gradient(120deg,#10252a 0%,#10191f 54%,#0b1117 100%);box-shadow:0 18px 42px #0008}
+.hero:after{content:"";position:absolute;z-index:-1;right:-20px;bottom:-80px;width:230px;height:250px;opacity:.35;background:radial-gradient(ellipse at 50% 20%,#9fb5b5 0 8%,transparent 9%),radial-gradient(ellipse at 50% 38%,#789395 0 17%,transparent 18%),radial-gradient(ellipse at 50% 75%,#45666a 0 32%,transparent 33%);filter:blur(1px);transform:rotate(-13deg)}
+.hero .eyebrow{color:#65dfce}.hero h2{font-size:25px;line-height:1.05;letter-spacing:-.045em;margin:8px 0 7px;max-width:250px;font-weight:950}.hero p{color:#a7b9bb;font-size:12px;margin:0 0 17px;max-width:235px}.hero .btn{min-width:180px}
+@media(min-width:700px){.app{padding-top:28px}.grid{gap:15px}.card{padding:20px}.workout-card{padding:18px}.hero{padding:27px 26px;min-height:210px}}
+@media(max-width:620px){.span-8,.span-6,.span-4{grid-column:span 12}.title{font-size:32px}.app{padding:16px 13px 28px}.card{padding:15px}.sethead,.setrow{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 52px 30px;gap:5px}.setrow input{font-size:13px;padding:9px 3px}.stat{font-size:28px}.pill{font-size:8px;padding:7px 9px}.weekbar select{max-width:none;flex:1}#finishWorkout{min-width:0;padding:12px 13px}.hero{min-height:185px;padding:19px 17px}.hero h2{font-size:23px}.hero:after{right:-70px;opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand">N1 <span>JOURNAL</span></div><div class="pill">12 НЕДЕЛЬ · FULL BODY</div></header>
 <section id="dashboard" class="view">
 <div class="eyebrow">ТВОЙ ТРЕНИРОВОЧНЫЙ ЦИКЛ</div><h1 class="title">Работаем на результат.</h1><p class="sub">Сильнее становишься не за один день. Записывай каждый.</p>
+<div class="hero"><div class="eyebrow">N1 PERFORMANCE · TRAINING LOG</div><h2>Стань сильнее.<br>Подход за подходом.</h2><p>Твой план на сегодня уже готов. Зафиксируй результат.</p><button class="btn" id="startWorkout" type="button">Начать тренировку&nbsp; →</button></div>
 <div class="weekbar"><label class="small">Текущая неделя</label><select id="dashWeek"></select><span class="tag" id="phaseTag">Фаза цикла</span></div>
 <div class="grid">
 <div class="card span-6"><div class="eyebrow">ПРОГРЕСС ЦИКЛА</div><div class="stat" id="weekProgress">0 / 36</div><div class="small">завершённых тренировок</div><div class="progress"><i id="cycleBar" style="width:0%"></i></div></div>
@@ -242,6 +234,7 @@ $('cloudSyncNow').onclick=pushCloud;
 fillSelects();$('dashWeek').value=1;$('trainWeek').value=1;$('trainDay').value=workouts[0].id;renderDashboard();
 initCloud();
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>navigate(b.dataset.view));
+$('startWorkout').onclick=()=>navigate('training');
 $('dashWeek').onchange=renderDashboard;$('trainWeek').onchange=renderTraining;$('trainDay').onchange=renderTraining;$('chartExercise').onchange=renderStats;
 $('sessionNote').onchange=()=>{let l=getLog(+$('trainWeek').value,$('trainDay').value);l.note=$('sessionNote').value;setLog(+$('trainWeek').value,$('trainDay').value,l);showToast()};
 $('finishWorkout').onclick=()=>{let w=+$('trainWeek').value,id=$('trainDay').value,l=getLog(w,id);l.done=!l.done;setLog(w,id,l);renderTraining();renderDashboard();showToast(l.done?'Тренировка завершена':'Отметка снята')};
