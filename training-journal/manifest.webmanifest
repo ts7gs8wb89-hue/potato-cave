@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0d100e",
-  "theme_color": "#101311",
+  "background_color": "#050709",
+  "theme_color": "#050709",
   "description": "Персональный 12-недельный дневник Full Body: 3 тренировки в неделю",
   "icons": [
     {
