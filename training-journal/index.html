@@ -6,13 +6,84 @@
 <title>N1 Journal — тренировочный дневник</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
 <style>
-:root{--bg:#0d100e;--panel:#171c18;--panel2:#202720;--line:#2c362e;--text:#f2f5f0;--muted:#9aa69c;--green:#b7f36b;--green2:#8fce45;--red:#ff887b;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:980px;margin:auto;padding:20px 16px 30px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.08em;font-size:15px}.brand span{color:var(--green)}.eyebrow{font-size:11px;color:var(--muted);letter-spacing:.13em;text-transform:uppercase}.title{font-size:30px;line-height:1.1;margin:7px 0 5px;font-weight:850;letter-spacing:-.04em}.sub{color:var(--muted);margin:0}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--green);font-size:12px}
-.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#111612ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}.navin{width:min(980px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.nav button{background:none;border:0;color:var(--muted);padding:8px 3px;border-radius:12px;font-size:11px}.nav button b{display:block;font-size:19px;margin-bottom:2px}.nav button.active{background:var(--panel2);color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}.stat{font-size:27px;font-weight:850;letter-spacing:-.04em;margin-top:8px}.muted{color:var(--muted)}.green{color:var(--green)}.section-title{font-size:18px;font-weight:800;margin:25px 0 12px}.progress{height:8px;background:#303a31;border-radius:10px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:var(--green);border-radius:10px}.btn{border:0;border-radius:13px;background:var(--green);color:#10150d;padding:12px 16px;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}.workout-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:9px}.daytag{font-size:11px;color:var(--green);font-weight:800;letter-spacing:.08em}.workout-card h3{margin:3px 0;font-size:16px}.workout-card p{margin:0;color:var(--muted);font-size:12px}.circle{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--green);font-weight:800}
-select,input,textarea{background:#101511;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px;width:100%;min-width:0}input[type=number]{padding:9px 6px;text-align:center}textarea{min-height:75px;resize:vertical}.field{display:grid;gap:5px;font-size:12px;color:var(--muted)}.weekbar{display:flex;gap:8px;align-items:center;margin:17px 0}.weekbar select{max-width:145px}.exercise{padding:15px;margin-bottom:11px}.exercise h3{font-size:16px;margin:0 0 4px}.exercise-meta{color:var(--muted);font-size:12px;margin-bottom:12px}.sethead,.setrow{display:grid;grid-template-columns:32px 1fr 1fr 64px 32px;gap:7px;align-items:center}.sethead{font-size:10px;color:var(--muted);text-align:center;margin-bottom:6px}.setrow{margin-bottom:7px}.setnum{color:var(--muted);text-align:center;font-size:12px}.check{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--green);display:grid;place-items:center}.check.done{background:var(--green);color:#10150d}.small{font-size:11px;color:var(--muted)}.tag{font-size:11px;padding:5px 8px;border-radius:8px;background:var(--panel2);color:var(--green)}.notice{border-left:3px solid var(--green);padding:10px 12px;background:#1a2418;border-radius:8px;color:#d9e8d0;font-size:12px;margin:12px 0}.chart{width:100%;height:220px;display:block}.listitem{padding:12px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.hidden{display:none!important}.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:var(--green);color:#10150d;padding:10px 16px;border-radius:999px;font-weight:800;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}.empty{text-align:center;padding:30px 12px;color:var(--muted)}
-@media(max-width:620px){.span-8,.span-6,.span-4{grid-column:span 12}.title{font-size:27px}.app{padding:17px 13px}.card{padding:14px}.sethead,.setrow{grid-template-columns:25px 1fr 1fr 58px 30px;gap:5px}.setrow input{font-size:13px}.stat{font-size:24px}}
+:root{
+ --bg:#090c0a;--panel:#121814;--panel2:#1a231c;--panel3:#202b22;
+ --line:#29372c;--text:#f4f7f2;--muted:#91a096;--green:#c0ff72;
+ --green2:#8fdb45;--red:#ff897d;--radius:22px;--shadow:0 12px 35px #0005
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,#233322 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(94px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app{max-width:980px;margin:auto;padding:20px 17px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding:4px 1px}
+.brand{font-weight:950;letter-spacing:.12em;font-size:14px}.brand span{color:var(--green)}
+.eyebrow{font-size:10px;color:#a6b4a8;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.title{font-size:clamp(29px,7vw,39px);line-height:1.04;margin:9px 0 8px;font-weight:900;letter-spacing:-.055em}
+.sub{color:var(--muted);margin:0;line-height:1.5}
+.pill{border:1px solid #516346;background:#182319;border-radius:999px;padding:8px 11px;color:var(--green);font-size:10px;font-weight:850;letter-spacing:.06em;white-space:nowrap}
+.nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#0d120fee;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #2a362c;display:flex;justify-content:center;padding:9px 7px calc(9px + env(safe-area-inset-bottom))}
+.navin{width:min(980px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.nav button{background:transparent;border:0;color:#829087;padding:8px 3px 7px;border-radius:15px;font-size:10px;font-weight:700;transition:.18s}
+.nav button b{display:block;font-size:20px;line-height:1.1;margin-bottom:4px;font-weight:500}
+.nav button.active{background:#1b281b;color:var(--green);box-shadow:inset 0 0 0 1px #344b2e}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:linear-gradient(145deg,#172019,#111713 75%);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0;box-shadow:var(--shadow)}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.stat{font-size:clamp(27px,7vw,34px);font-weight:900;letter-spacing:-.055em;margin-top:8px}
+.muted{color:var(--muted)}.green{color:var(--green)}
+.section-title{font-size:18px;font-weight:850;margin:27px 0 12px;letter-spacing:-.025em}
+.progress{height:9px;background:#29342b;border-radius:20px;overflow:hidden;margin-top:14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:20px;box-shadow:0 0 16px #baff6b55;transition:width .3s}
+.btn{border:0;border-radius:14px;background:linear-gradient(135deg,#d0ff8a,#a8eb59);color:#10170d;padding:13px 17px;font-weight:900;box-shadow:0 5px 18px #a5e95b20}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:#202b22;color:var(--text);border:1px solid #3a493c;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:10px}
+.workout-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;background:linear-gradient(120deg,#1a251c,#121914);border:1px solid #304032;border-radius:18px;margin-bottom:10px;transition:transform .16s,border-color .16s}
+.workout-card:active{transform:scale(.99);border-color:#779e53}
+.daytag{font-size:10px;color:var(--green);font-weight:900;letter-spacing:.12em}
+.workout-card h3{margin:4px 0;font-size:16px;font-weight:850;letter-spacing:-.02em}
+.workout-card p{margin:0;color:var(--muted);font-size:12px}
+.circle{width:42px;height:42px;flex:0 0 42px;border-radius:15px;display:grid;place-items:center;background:#273528;color:var(--green);font-size:17px;font-weight:900;border:1px solid #3a4b39}
+select,input,textarea{background:#0d130f;border:1px solid #344237;color:var(--text);border-radius:12px;padding:12px;width:100%;min-width:0;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#91c75c;box-shadow:0 0 0 3px #a9ed5b18}
+input[type=number]{padding:10px 5px;text-align:center;font-weight:750}
+textarea{min-height:84px;resize:vertical}
+.field{display:grid;gap:7px;font-size:11px;color:#a9b5aa;font-weight:750;letter-spacing:.025em}
+.weekbar{display:flex;gap:9px;align-items:center;margin:19px 0 16px;flex-wrap:wrap}
+.weekbar select{max-width:155px}.weekbar .small{font-weight:750}
+.exercise{padding:16px;margin-bottom:12px}
+.exercise h3{font-size:16px;margin:0 0 5px;font-weight:850;letter-spacing:-.02em}
+.exercise-meta{color:var(--muted);font-size:11px;margin-bottom:14px}
+.sethead,.setrow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 58px 32px;gap:7px;align-items:center}
+.sethead{font-size:9px;color:#91a096;text-align:center;margin-bottom:7px;font-weight:800;letter-spacing:.05em}
+.setrow{margin-bottom:8px}
+.setnum{color:var(--muted);text-align:center;font-size:12px;font-weight:800}
+.check{width:32px;height:32px;border-radius:10px;border:1px solid #3b4a3c;background:#202b22;color:var(--green);display:grid;place-items:center;font-weight:900}
+.check.done{background:var(--green);border-color:var(--green);color:#10170d}
+.small{font-size:11px;color:var(--muted);line-height:1.5}
+.tag{font-size:10px;padding:6px 9px;border-radius:9px;background:#263426;color:var(--green);font-weight:850;white-space:nowrap}
+.notice{border:1px solid #3b5034;border-left:3px solid var(--green);padding:12px 14px;background:linear-gradient(110deg,#1c2a1b,#151d16);border-radius:13px;color:#dcebd4;font-size:12px;margin:12px 0}
+.chart{width:100%;height:220px;display:block}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--green);color:#10170d;padding:11px 17px;border-radius:999px;font-weight:900;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:30;box-shadow:var(--shadow)}
+.toast.show{opacity:1}.empty{text-align:center;padding:34px 12px;color:var(--muted)}
+#dashboard .card.span-6{min-height:132px}
+#dashboard .card.span-12 .row{align-items:center}
+#finishWorkout{min-width:150px}
+@media(min-width:700px){.app{padding-top:28px}.grid{gap:15px}.card{padding:20px}.workout-card{padding:18px}}
+@media(max-width:620px){
+ .span-8,.span-6,.span-4{grid-column:span 12}
+ .title{font-size:31px}.app{padding:16px 13px 28px}.card{padding:15px}
+ .sethead,.setrow{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 52px 30px;gap:5px}
+ .setrow input{font-size:13px;padding:9px 3px}.stat{font-size:27px}
+ .pill{font-size:9px;padding:7px 9px}
+ .weekbar select{max-width:none;flex:1}
+ #finishWorkout{min-width:0;padding:12px 13px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body><main class="app">
 <header class="top"><div class="brand">N1 <span>JOURNAL</span></div><div class="pill">12 НЕДЕЛЬ · FULL BODY</div></header>
