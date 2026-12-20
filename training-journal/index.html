@@ -75,12 +75,38 @@ textarea{min-height:84px;resize:vertical}
 @media(min-width:700px){.app{padding-top:28px}.grid{gap:15px}.card{padding:20px}.workout-card{padding:18px}.hero{padding:27px 26px;min-height:210px}}
 @media(max-width:620px){.span-8,.span-6,.span-4{grid-column:span 12}.title{font-size:32px}.app{padding:16px 13px 28px}.card{padding:15px}.sethead,.setrow{grid-template-columns:25px minmax(0,1fr) minmax(0,1fr) 52px 30px;gap:5px}.setrow input{font-size:13px;padding:9px 3px}.stat{font-size:28px}.pill{font-size:8px;padding:7px 9px}.weekbar select{max-width:none;flex:1}#finishWorkout{min-width:0;padding:12px 13px}.hero{min-height:185px;padding:19px 17px}.hero h2{font-size:23px}.hero:after{right:-70px;opacity:.25}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* N1 interface refresh */
+.profile-chip{display:flex;align-items:center;gap:9px;padding:6px 10px 6px 6px;border:1px solid #26383e;background:#101a20;border-radius:15px}
+.profile-avatar{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,#2ce5c5,#087e75);display:grid;place-items:center;color:#031411;font-size:11px;font-weight:1000}
+.profile-chip b,.profile-chip small{display:block}.profile-chip b{font-size:10px;letter-spacing:.1em}.profile-chip small{font-size:8px;color:#8da0a8;margin-top:2px;letter-spacing:.07em}
+.hero{min-height:235px;display:flex;align-items:center;padding:22px 20px;margin-top:19px;background:radial-gradient(ellipse at 82% 45%,#1b786e88 0,transparent 42%),linear-gradient(115deg,#10272b,#0d171d 65%,#0b1117)}
+.hero-copy{position:relative;z-index:2;max-width:65%}.hero h2{font-size:clamp(25px,6vw,34px);max-width:290px;line-height:.99;margin:12px 0 10px}.hero p{max-width:245px}.hero-art{position:absolute;right:4px;top:0;bottom:0;width:44%;overflow:hidden;pointer-events:none}
+.art-ring{position:absolute;width:185px;height:185px;border:1px solid #4de4ce33;border-radius:50%;right:-25px;top:20px;box-shadow:0 0 0 17px #3ee1c00a,0 0 0 36px #3ee1c008}
+.art-figure{position:absolute;right:5px;bottom:-45px;width:135px;height:210px;border-radius:65px 65px 28px 28px;background:linear-gradient(110deg,#30494b,#91aaa3 45%,#1b3337 75%);transform:rotate(-13deg);filter:drop-shadow(0 10px 25px #000b);opacity:.72}
+.art-figure:before{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:linear-gradient(110deg,#26383c,#a1b0aa 55%,#26383c);top:-48px;left:28px}
+.art-figure:after{content:"";position:absolute;width:190px;height:58px;border-radius:50%;background:#233b3d;top:46px;left:-32px;transform:rotate(-15deg)}
+.art-label{position:absolute;right:14px;bottom:17px;font-size:9px;letter-spacing:.2em;color:#9be9dd;font-weight:900}
+.weekbar{margin:20px 0 14px}.weekbar select{background:#101a20;border-color:#26383e}
+#dashboard .grid .card{background:linear-gradient(145deg,#121d23,#0b1217);border-color:#202f36}
+#dashboard .grid .card.span-6{min-height:125px}
+#dashboard .stat{font-size:32px;color:#f6faf9}
+#dashboard .card.span-12 h2{font-size:20px!important}
+.workout-card{background:linear-gradient(110deg,#14282b,#101a20);border-color:#27413f;padding:17px 15px}
+.workout-card h3{font-size:16px}.workout-card p{max-width:235px;line-height:1.45}
+.workout-card .circle{border-radius:50%;background:#153a35;border-color:#286b60;width:40px;height:40px}
+.view>.title{margin-top:8px}
+#training .exercise{background:linear-gradient(145deg,#121d23,#0b1217);border-color:#24343b}
+#training .exercise .tag{background:#123b35}
+#stats .card,#body .card,#settings .card{background:linear-gradient(145deg,#121d23,#0b1217);border-color:#24343b}
+#settings .section-title{margin-top:25px}
+@media(max-width:620px){.hero{min-height:220px;padding:19px 16px}.hero-copy{max-width:72%}.hero-art{width:42%;right:-10px}.art-figure{right:-15px;opacity:.5}.hero h2{font-size:25px}.profile-chip{padding-right:8px}.profile-chip small{font-size:7px}}
 </style></head>
 <body><main class="app">
-<header class="top"><div class="brand">N1 <span>JOURNAL</span></div><div class="pill">12 НЕДЕЛЬ · FULL BODY</div></header>
+<header class="top"><div><div class="brand">N1 <span>PERFORMANCE</span></div><div class="small" style="margin-top:4px">ТРЕНИРОВОЧНАЯ СИСТЕМА</div></div><div class="profile-chip"><span class="profile-avatar">N1</span><span><b>ATHLETE</b><small>12 WEEK PROGRAM</small></span></div></header>
 <section id="dashboard" class="view">
-<div class="eyebrow">ТВОЙ ТРЕНИРОВОЧНЫЙ ЦИКЛ</div><h1 class="title">Работаем на результат.</h1><p class="sub">Сильнее становишься не за один день. Записывай каждый.</p>
-<div class="hero"><div class="eyebrow">N1 PERFORMANCE · TRAINING LOG</div><h2>Стань сильнее.<br>Подход за подходом.</h2><p>Твой план на сегодня уже готов. Зафиксируй результат.</p><button class="btn" id="startWorkout" type="button">Начать тренировку&nbsp; →</button></div>
+<div class="eyebrow">ПОНЕДЕЛЬНИК · ТВОЙ ПЛАН</div><h1 class="title">Добро пожаловать<br>в тренировку.</h1><p class="sub">Каждый подход приближает к результату.</p>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">ТВОЯ СЛЕДУЮЩАЯ СЕССИЯ</div><h2>Chest, Back<br>& Full Body.</h2><p>Три тренировки в неделю. Системный прогресс. Никакой случайности.</p><button class="btn" id="startWorkout" type="button">Продолжить тренировку&nbsp; ↗</button></div><div class="hero-art"><div class="art-ring"></div><div class="art-figure"></div><div class="art-label">01 / 12</div></div></div>
 <div class="weekbar"><label class="small">Текущая неделя</label><select id="dashWeek"></select><span class="tag" id="phaseTag">Фаза цикла</span></div>
 <div class="grid">
 <div class="card span-6"><div class="eyebrow">ПРОГРЕСС ЦИКЛА</div><div class="stat" id="weekProgress">0 / 36</div><div class="small">завершённых тренировок</div><div class="progress"><i id="cycleBar" style="width:0%"></i></div></div>
